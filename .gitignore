@@ -1,0 +1,40 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+dist/
+venv/
+.venv/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.local
+!*.local.example
+!**/.env.example
+!**/.env.local.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Runtime / generated data
+astro-backend/data/
+astronext3/data/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Push workspace (temporary)
+_astronext-ai-push/
+_astro-full-push/
+
+# Logs
+*.log
+logs/

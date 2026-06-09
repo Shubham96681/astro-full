@@ -1,0 +1,26 @@
+version: 1
+disable_existing_loggers: False
+
+formatters:
+  default:
+    format: "%(asctime)s - %(levelname)s - %(message)s"
+
+handlers:
+  file:
+    class: logging.FileHandler
+    filename: logs.log
+    formatter: default
+
+loggers:
+  uvicorn:
+    level: INFO
+    handlers: [file]
+    propagate: no
+  uvicorn.error:
+    level: INFO
+    handlers: [file]
+    propagate: no
+  uvicorn.access:
+    level: INFO
+    handlers: [file]
+    propagate: no

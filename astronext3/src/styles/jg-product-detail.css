@@ -1,0 +1,278 @@
+/* Divine Store product detail — extends astro-detail-page */
+
+.jg-product-detail .astro-detail-hero__portrait,
+.jg-product-detail .astro-detail-hero__frame .jg-product-img-fallback {
+  object-fit: contain;
+  object-position: center center;
+  background: #ffffff;
+}
+
+.jg-product-detail .astro-detail-hero__live--stock {
+  background: var(--astro-detail-green, #22c55e);
+}
+
+.jg-product-detail .astro-detail-hero__live--out {
+  background: #9ca3af;
+}
+
+.jg-product-detail__cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.jg-product-detail__qty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
+.jg-product-detail__qty-label {
+  margin: 0;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  opacity: 0.7;
+}
+
+.jg-product-detail__stepper {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.jg-product-detail__stepper button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.jg-product-detail__stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.jg-product-detail__stepper span {
+  min-width: 2.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  color: #ffffff;
+}
+
+.jg-product-detail__read-more {
+  margin-top: 0.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--astro-detail-mauve, #b05c6f);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jg-product-detail__read-more:hover {
+  color: var(--astro-detail-navy, #1a2b4c);
+}
+
+@media (max-width: 1024px) {
+  .jg-product-detail__cta-actions {
+    grid-column: 1 / -1;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .jg-product-detail__qty {
+    align-items: flex-start;
+  }
+
+  .jg-product-detail .astro-detail-cta-bar__btn {
+    width: 100%;
+  }
+}
+
+/* ── Booking: duration selector & booking errors ──────────────────────── */
+.astro-detail-cta-bar__book {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.astro-detail-duration {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.astro-detail-duration__opt {
+  padding: 5px 12px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  background: transparent;
+  color: rgba(255,255,255,0.75);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.astro-detail-duration__opt.is-active,
+.astro-detail-duration__opt:hover {
+  border-color: #fff;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+.astro-detail-book-error {
+  font-size: 12px;
+  color: #fca5a5;
+  margin: 0;
+}
+
+/* spin animation for loader */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.7s linear infinite; }
+
+/* ── Phone / guest booking modal ──────────────────────────────────────── */
+.booking-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  padding: 1rem;
+}
+
+.booking-modal {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  animation: modal-in 0.2s ease;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.booking-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  border: none;
+  background: none;
+  color: #888;
+  cursor: pointer;
+  padding: 4px;
+}
+.booking-modal__close:hover { color: #333; }
+
+.booking-modal__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f3eeff;
+  color: #1c064f;
+  margin: 0 auto 16px;
+}
+
+.booking-modal__title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+.booking-modal__sub {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.booking-modal__input-row {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  border: 1.5px solid #cdcdcd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fafafa;
+  margin-bottom: 14px;
+}
+.booking-modal__input-row:focus-within {
+  border-color: #1c064f;
+  box-shadow: 0 0 0 3px rgba(28,6,79,0.08);
+}
+
+.booking-modal__prefix {
+  padding: 0 10px 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  border-right: 1px solid #e0e0e0;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.booking-modal__input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0 14px;
+  font-size: 15px;
+  color: #1a1a1a;
+  outline: none;
+}
+
+.booking-modal__error {
+  font-size: 12px;
+  color: #dc2626;
+  margin: -8px 0 10px;
+}
+
+.booking-modal__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 8px;
+  background: #1c064f;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.booking-modal__cta:hover { background: #2a0d6e; }
+.booking-modal__cta:disabled { opacity: 0.65; cursor: not-allowed; }

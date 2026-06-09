@@ -1,0 +1,493 @@
+/* Astrologer enrolment page — mobile responsive overrides */
+
+/* Hero portrait — no card frame, profile-style image */
+.astro-enrol .hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.astro-enrol .hero-portrait {
+  display: block;
+  width: min(100%, 22rem);
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px;
+  background: #f9f7f2;
+  border: none;
+  box-shadow: none;
+}
+
+/* Enrol modal — fit viewport, scroll form column, crisp logo */
+.astro-enrol .overlay {
+  align-items: center !important;
+  justify-content: center;
+  padding: max(0.75rem, 2vh) !important;
+}
+
+.astro-enrol .modal {
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  width: min(100%, 56rem) !important;
+  max-width: 56rem !important;
+  max-height: min(86dvh, 36rem) !important;
+  border-radius: 18px !important;
+}
+
+.astro-enrol .modal-aside,
+.astro-enrol .modal-body {
+  min-height: 0;
+}
+
+.astro-enrol .modal-aside {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1.65rem 1.5rem 1.65rem !important;
+  gap: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.astro-enrol .modal-aside__brand {
+  flex: none;
+  width: 100%;
+  padding: 0.15rem 0 1.25rem;
+  margin: 0 0 1.15rem;
+  border-bottom: 1px solid rgba(191, 160, 96, 0.2);
+}
+
+.astro-enrol .modal-aside .logo {
+  display: block;
+  width: 100%;
+  max-width: 12.75rem;
+  height: auto;
+  aspect-ratio: 1006 / 854;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.astro-enrol .modal-aside > div:not(.modal-aside__brand):not(.seats) {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.astro-enrol .modal-aside h3 {
+  font-size: clamp(1.3rem, 2.2vw, 1.55rem) !important;
+  line-height: 1.22 !important;
+  margin: 0 !important;
+}
+
+.astro-enrol .modal-aside .pts {
+  margin-top: 0.9rem !important;
+  gap: 0.6rem !important;
+}
+
+.astro-enrol .modal-aside .pts li {
+  font-size: 0.8rem !important;
+  line-height: 1.4 !important;
+}
+
+.astro-enrol .modal-aside .seats {
+  flex: none;
+  margin-top: auto !important;
+  padding: 1rem 0 0.25rem;
+  border-top: 1px solid rgba(191, 160, 96, 0.14);
+  font-size: 0.76rem !important;
+  line-height: 1.35 !important;
+}
+
+.astro-enrol .modal-aside .seats b {
+  display: block;
+  font-size: 1.45rem !important;
+  line-height: 1.15 !important;
+  margin-bottom: 0.15rem;
+}
+
+.astro-enrol .modal-body {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: min(86dvh, 36rem) !important;
+  padding: 1.25rem 1.25rem 1.5rem !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.astro-enrol .modal-body form,
+.astro-enrol .modal-body .btn,
+.astro-enrol .modal-body .field .input,
+.astro-enrol .modal-body .field .select {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.astro-enrol .modal-body .btn.btn-lg {
+  width: 100%;
+  max-width: 100%;
+  white-space: normal !important;
+  line-height: 1.25 !important;
+}
+
+.astro-enrol .modal-body h2 {
+  font-size: clamp(1.45rem, 2.8vw, 1.85rem) !important;
+  line-height: 1.15 !important;
+}
+
+.astro-enrol .modal-body .sub {
+  margin-bottom: 1rem !important;
+  font-size: 0.82rem !important;
+  line-height: 1.45 !important;
+}
+
+.astro-enrol .modal-body .field {
+  margin-bottom: 0.75rem !important;
+  gap: 0.35rem !important;
+}
+
+.astro-enrol .modal-body .field .input,
+.astro-enrol .modal-body .field .select {
+  padding: 0.7rem 0.8rem !important;
+  font-size: 0.92rem !important;
+}
+
+.astro-enrol .modal-body .form-row {
+  gap: 0.65rem !important;
+}
+
+.astro-enrol .modal-body .roleopts {
+  gap: 0.45rem !important;
+}
+
+.astro-enrol .modal-body .roleopts label {
+  padding: 0.45rem 0.75rem !important;
+  font-size: 0.78rem !important;
+}
+
+.astro-enrol .modal-body .consent {
+  margin: 0.35rem 0 0.85rem !important;
+  font-size: 0.78rem !important;
+}
+
+.astro-enrol .modal-body .btn.btn-lg {
+  padding: 0.8rem 0.85rem !important;
+  font-size: 0.88rem !important;
+}
+
+.astro-enrol .modal-body .form-foot {
+  margin-top: 0.65rem !important;
+  font-size: 0.72rem !important;
+}
+
+@media (min-width: 760px) {
+  .astro-enrol .modal {
+    grid-template-columns: 0.78fr 1.22fr !important;
+  }
+
+  .astro-enrol .modal-aside {
+    padding: 1.75rem 1.65rem 1.75rem !important;
+  }
+
+  .astro-enrol .modal-aside .logo {
+    max-width: 13.5rem;
+  }
+
+  .astro-enrol .modal-body {
+    padding: 1.35rem 1.35rem 1.65rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-view--enrol,
+  .main-content--enrol {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  .astro-enrol {
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  .astro-enrol .wrap {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  /* —— Hero —— */
+  .astro-enrol .hero-grid {
+    padding: 1.35rem 0 2rem !important;
+    gap: 1.35rem !important;
+  }
+
+  .astro-enrol .hero-copy {
+    align-items: center !important;
+    text-align: center !important;
+    width: 100%;
+    gap: 1rem !important;
+  }
+
+  .astro-enrol .hero .eyebrow {
+    text-align: center;
+    white-space: normal;
+    line-height: 1.45;
+    max-width: 100%;
+  }
+
+  .astro-enrol .hero h1 {
+    font-size: clamp(1.55rem, 7.2vw, 2rem) !important;
+    line-height: 1.28 !important;
+    text-align: center !important;
+    text-wrap: pretty;
+    letter-spacing: -0.01em !important;
+  }
+
+  .astro-enrol .hero p.lead {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    text-align: center !important;
+    text-wrap: pretty;
+    margin: 0 !important;
+  }
+
+  .astro-enrol .hero-cta {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100%;
+    margin-top: 0.75rem !important;
+    gap: 0.6rem !important;
+  }
+
+  .astro-enrol .hero-cta .btn {
+    width: 100%;
+    justify-content: center;
+    white-space: normal !important;
+    text-align: center;
+    padding: 0.85rem 1.15rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  .astro-enrol .hero-note {
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin-top: 0.75rem !important;
+  }
+
+  .astro-enrol .hero {
+    overflow-x: clip;
+  }
+
+  .astro-enrol .hero-portrait,
+  .astro-enrol .value-portrait {
+    width: min(100%, 18.5rem);
+    max-height: min(72vw, 17.5rem);
+  }
+
+  /* —— Strip / pills —— */
+  .astro-enrol .strip .wrap {
+    padding: 0.85rem 1rem !important;
+    gap: 0.55rem 1rem !important;
+    justify-content: center;
+  }
+
+  .astro-enrol .strip-item {
+    font-size: 0.78rem !important;
+  }
+
+  .astro-enrol .pillband .wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem !important;
+    padding-block: 0.85rem !important;
+  }
+
+  .astro-enrol .feat-pill {
+    font-size: 0.75rem !important;
+  }
+
+  /* —— Sections —— */
+  .astro-enrol .sec {
+    padding: 2.75rem 0 !important;
+  }
+
+  .astro-enrol .sec-head {
+    margin-bottom: 1.75rem !important;
+    text-align: center;
+    padding-inline: 0.15rem;
+  }
+
+  .astro-enrol .sec-head h2,
+  .astro-enrol .value h2,
+  .astro-enrol .finalcta h2 {
+    font-size: clamp(1.4rem, 5.8vw, 1.85rem) !important;
+    line-height: 1.22 !important;
+    text-wrap: pretty;
+  }
+
+  .astro-enrol .sec-head p,
+  .astro-enrol .value p {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    text-wrap: pretty;
+  }
+
+  .astro-enrol .value-grid > div:first-child {
+    text-align: center;
+  }
+
+  .astro-enrol .value .eyebrow {
+    display: block;
+    text-align: center;
+  }
+
+  .astro-enrol .earn-compare {
+    flex-direction: column !important;
+    gap: 0.65rem !important;
+    margin-top: 1.25rem !important;
+  }
+
+  .astro-enrol .earn-box {
+    padding: 1rem !important;
+  }
+
+  .astro-enrol .value-visual .quote {
+    font-size: 0.95rem !important;
+    line-height: 1.45 !important;
+    padding-inline: 0.5rem;
+  }
+
+  /* —— Feature cards / grids —— */
+  .astro-enrol .ocard-grid,
+  .astro-enrol .offer-grid {
+    gap: 1rem !important;
+  }
+
+  .astro-enrol .ocard {
+    padding: 1.25rem !important;
+  }
+
+  .astro-enrol .why-cell {
+    padding: 1.25rem 1rem !important;
+  }
+
+  /* —— Pricing —— */
+  .astro-enrol .price-grid {
+    gap: 1.25rem !important;
+  }
+
+  .astro-enrol .pcard {
+    padding: 1.35rem 1.15rem 1.5rem !important;
+  }
+
+  .astro-enrol .pcard.pop {
+    transform: none !important;
+  }
+
+  .astro-enrol .pcard .tier {
+    font-size: 1.65rem !important;
+  }
+
+  .astro-enrol .pcard .btn {
+    width: 100%;
+    white-space: normal !important;
+    text-align: center;
+  }
+
+  /* —— Add-ons —— */
+  .astro-enrol .addon-grid {
+    gap: 0.85rem !important;
+  }
+
+  .astro-enrol .addon {
+    padding: 1rem !important;
+    gap: 0.85rem !important;
+  }
+
+  .astro-enrol .addon h4 {
+    font-size: 0.95rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .astro-enrol .addon p {
+    font-size: 0.82rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* —— Final CTA —— */
+  .astro-enrol .finalcta {
+    padding: 2.5rem 0 !important;
+    text-align: center;
+  }
+
+  .astro-enrol .finalcta .keep {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+  }
+
+  .astro-enrol .finalcta .btn {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal !important;
+    text-align: center;
+    padding: 0.9rem 1.15rem !important;
+  }
+
+  /* —— Enrol modal —— */
+  .astro-enrol .modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: min(88dvh, 34rem) !important;
+    border-radius: 16px !important;
+  }
+
+  .astro-enrol .modal-body {
+    max-height: min(88dvh, 34rem) !important;
+  }
+
+  .astro-enrol .form-row {
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+
+  .astro-enrol .roleopts label {
+    font-size: 0.78rem !important;
+    padding: 0.45rem 0.7rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .astro-enrol .hero h1 {
+    font-size: clamp(1.45rem, 7vw, 1.75rem) !important;
+  }
+
+  .astro-enrol .hero-grid {
+    padding-top: 1rem !important;
+  }
+
+  .astro-enrol .hero-visual {
+    gap: 0.5rem !important;
+  }
+
+  .astro-enrol .hero-portrait {
+    max-height: 15.5rem;
+  }
+
+  .astro-enrol .sec {
+    padding: 2.25rem 0 !important;
+  }
+}

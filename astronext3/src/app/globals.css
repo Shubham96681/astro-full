@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '../index.css';
+
+@import '../styles/design-tokens.css';
+@import '../styles/home-pixel.css';
+@import '../styles/cosmic-section.css';
+@import '../styles/mockups.css';
+@import '../styles/hero-reference.css';
+@import '../styles/section-typography.css';
+@import '../styles/why-app-section.css';
+@import '../styles/motion.css';
+@import '../styles/motion-interactive.css';
+@import '../styles/motion-enhanced.css';
+@import '../styles/motion-polish.css';
+@import '../styles/motion-pages.css';
+@import '../styles/footer-section.css';
+@import '../styles/legal-page.css';
+@import '../styles/devotion-section.css';
+@import '../styles/puja-promo-section.css';
+@import '../styles/astrologers-page.css';
+@import '../styles/astrologer-movie-blocks.css';
+@import '../styles/astrologer-enrolment-page.css';
+@import '../styles/astrologer-enrol-header.css';
+@import '../styles/astrologer-enrolment-mobile.css';
+@import '../styles/astrologer-enrol-value-visual.css';
+@import '../styles/shop-product-card.css';
+@import '../styles/text-reveal.css';
+@import '../styles/testimonial-card.css';
+@import '../styles/detail-reference.css';
+@import '../styles/astrologer-detail-page.css';
+@import '../styles/jg-detail-readmore.css';
+@import '../styles/jg-product-detail.css';
+@import '../styles/product-detail-page.css';
+@import '../styles/kundali-page.css';
+@import '../styles/jagannath-store-page.css';
+@import '../styles/auth-page.css';
+@import '../styles/dashboard-page.css';
+@import '../styles/zodiac-wheel-asset.css';
+@import '../styles/site-logo.css';
+@import '../styles/site-shell.css';
+@import '../styles/nav-header.css';
+@import '../styles/nav-mobile.css';
+@import '../styles/cart-drawer.css';
+@import '../styles/cart-pages.css';
+@import '../styles/whatsapp-chat-btn.css';
+@import '../styles/whatsapp-chat-widget.css';
+@import '../styles/mobile-layout.css';
+@import '../App.css';
+
+@theme {
+  --color-astro-primary: #251545;
+  --color-astro-primary-light: #3e266f;
+  --color-astro-purple: #552c83;
+  --color-astro-gold: #d4af37;
+  --color-astro-navy: #110729;
+  --color-astro-navy-deep: #0b0b2a;
+  --color-astro-accent: #25d366;
+  --color-astro-orange: #f15a24;
+  --color-astro-cream: #fdf9f3;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}

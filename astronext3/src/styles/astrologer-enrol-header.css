@@ -1,0 +1,120 @@
+/* Site header extensions for /astrologers/join */
+
+.main-content--enrol {
+  padding-top: 0;
+}
+
+.page-view--enrol {
+  min-height: 0;
+}
+
+
+.astro-enrol > header {
+  display: none !important;
+}
+
+.nav-header--enrol {
+  z-index: 1100;
+}
+
+.astro-enrol-header__actions {
+  display: none;
+  align-items: center;
+  gap: 0.875rem;
+  margin-right: 0.25rem;
+}
+
+@media (min-width: 900px) {
+  .astro-enrol-header__actions {
+    display: flex;
+  }
+}
+
+.astro-enrol-header__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 40, 86, 0.18);
+  background: rgba(168, 40, 86, 0.06);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #6b1a3a;
+  white-space: nowrap;
+}
+
+.astro-enrol-header__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a82856;
+  box-shadow: 0 0 0 0 rgba(168, 40, 86, 0.45);
+  animation: astro-enrol-pulse 2s infinite;
+}
+
+@keyframes astro-enrol-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(168, 40, 86, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(168, 40, 86, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 40, 86, 0);
+  }
+}
+
+.astro-enrol-header__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.15rem;
+  border: none;
+  border-radius: 999px;
+  background: #a82856;
+  color: #fff;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(168, 40, 86, 0.28);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.astro-enrol-header__cta:hover {
+  background: #8f2048;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(168, 40, 86, 0.34);
+}
+
+.astro-enrol-header__mobile-cta {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 0.35rem;
+  border-radius: 12px;
+  background: rgba(168, 40, 86, 0.08);
+  color: #6b1a3a;
+  font-weight: 700;
+}
+
+.astro-enrol-header__mobile-cta:hover {
+  background: rgba(168, 40, 86, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astro-enrol-header__dot {
+    animation: none;
+  }
+
+  .astro-enrol-header__cta {
+    transition: none;
+  }
+}

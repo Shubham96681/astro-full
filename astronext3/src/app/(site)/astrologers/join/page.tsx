@@ -1,0 +1,31 @@
+import type { Metadata } from 'next';
+
+import AstrologerEnrolmentContent from '@/components/AstrologerEnrolmentContent';
+import AstrologerEnrolmentEnhancer from '@/components/AstrologerEnrolmentEnhancer';
+import AstrologerEnrolValueVisual from '@/components/AstrologerEnrolValueVisual';
+import { buildPageMetadata } from '@/lib/seo/metadata';
+import { ROUTES } from '@/routes/paths';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Join AstroNext — Founding Astrologer Enrolment',
+  description:
+    'Become a Founding Astrologer on AstroNext. Your own branded webpage, payment gateway, custom Kundli reports, WhatsApp leads, and full operational support.',
+  path: ROUTES.astrologersJoin,
+  keywords: [
+    'astrologer enrolment',
+    'join astronext',
+    'founding astrologer',
+    'astrologer platform india',
+    'vedic astrologer listing',
+  ],
+});
+
+export default function Page() {
+  return (
+    <>
+      <AstrologerEnrolmentContent />
+      <AstrologerEnrolValueVisual />
+      <AstrologerEnrolmentEnhancer />
+    </>
+  );
+}

@@ -1,0 +1,210 @@
+{
+    "info": {
+        "name": "My Project",
+        "description": "",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "ASTROLOGERS",
+            "description": "",
+            "item": [
+                {
+                    "name": "Get Astrologer by Id",
+                    "description": "",
+                    "event": [],
+                    "auth": {},
+                    "request": {
+                        "auth": {},
+                        "method": "GET",
+                        "body": {},
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/astrologers/40bc1441-7ae0-48da-a9eb-c74c2d6fe966",
+                            "path": [
+                                "api",
+                                "v1",
+                                "astrologers",
+                                "40bc1441-7ae0-48da-a9eb-c74c2d6fe966"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        }
+                    },
+                    "response": [],
+                    "protocolProfileBehavior": {
+                        "strictSSL": false,
+                        "followRedirects": true
+                    }
+                },
+                {
+                    "name": "Create New Astrologer",
+                    "description": "",
+                    "event": [],
+                    "auth": {},
+                    "request": {
+                        "auth": {},
+                        "method": "POST",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"susanta Rahul\",\n    \"display_name\": \"susanta Rahul Sharma\",\n    \"title\": \"Vedic Astrologer & Spiritual Guide\",\n    \"tagline\": \"Guiding clients with Vedic wisdom.\",\n    \"primary_expertise\": \"Vedic Astrology\",\n    \"gender\": \"male\",\n    \"languages\": [\"Hindi\", \"English\"],\n    \"expertise\": [\"Vedic Astrology\", \"Tarot\", \"Numerology\"],\n    \"specialities\": [\n      {\"name\": \"Janma Kundali\", \"description\": \"Birth-chart analysis.\"}\n    ],\n    \"experience_years\": 8,\n    \"bio\": \"Experienced astrologer helping clients worldwide.\",\n    \"profile_image\": \"https://your-cdn.com/rahul.jpg\",\n    \"price_per_minute\": 25,\n    \"consultation_price\": 1100,\n    \"currency\": \"INR\",\n    \"consultation_duration_min\": 30,\n    \"consultation_duration_max\": 45,\n    \"consultation_type\": \"personal\",\n    \"is_live\": true,\n    \"is_verified\": true,\n    \"rating\": 4.9,\n    \"total_reviews\": 100,\n    \"consultation_count\": 500,\n    \"country\": \"India\",\n    \"state\": \"Delhi\",\n    \"city\": \"New Delhi\",\n    \"status\": \"approved\"\n  }",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "description": "",
+                                "type": "string"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/astrologers",
+                            "path": [
+                                "api",
+                                "v1",
+                                "astrologers"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": []
+                        }
+                    },
+                    "response": [],
+                    "protocolProfileBehavior": {
+                        "strictSSL": false,
+                        "followRedirects": true
+                    }
+                },
+                {
+                    "name": "List Astrologer's API",
+                    "description": "",
+                    "event": [],
+                    "auth": {},
+                    "request": {
+                        "auth": {},
+                        "method": "GET",
+                        "body": {},
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/astrologers",
+                            "path": [
+                                "api",
+                                "v1",
+                                "astrologers"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "",
+                                    "type": "string"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "20",
+                                    "description": "",
+                                    "type": "string"
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "approved",
+                                    "description": "",
+                                    "type": "string"
+                                },
+                                {
+                                    "key": "verified",
+                                    "value": "true",
+                                    "description": "",
+                                    "type": "string"
+                                },
+                                {
+                                    "key": "language",
+                                    "value": "Hindi",
+                                    "description": "",
+                                    "type": "string"
+                                },
+                                {
+                                    "key": "expertise",
+                                    "value": "Vedic%20Astrology",
+                                    "description": "",
+                                    "type": "string"
+                                },
+                                {
+                                    "key": "is_live",
+                                    "value": "true",
+                                    "description": "",
+                                    "type": "string"
+                                },
+                                {
+                                    "key": "min_experience",
+                                    "value": "5",
+                                    "description": "",
+                                    "type": "string"
+                                },
+                                {
+                                    "key": "max_price",
+                                    "value": "50",
+                                    "description": "",
+                                    "type": "string"
+                                },
+                                {
+                                    "key": "sort_by",
+                                    "value": "rating",
+                                    "description": "",
+                                    "type": "string"
+                                },
+                                {
+                                    "key": "sort_order",
+                                    "value": "desc",
+                                    "description": "",
+                                    "type": "string"
+                                }
+                            ],
+                            "variable": []
+                        }
+                    },
+                    "response": [],
+                    "protocolProfileBehavior": {
+                        "strictSSL": false,
+                        "followRedirects": true
+                    }
+                }
+            ],
+            "event": [
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "exec": [],
+                        "type": "text/javascript",
+                        "packages": {}
+                    }
+                },
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [],
+                        "type": "text/javascript",
+                        "packages": {}
+                    }
+                }
+            ],
+            "auth": {}
+        }
+    ],
+    "variable": [],
+    "event": [],
+    "auth": {}
+}

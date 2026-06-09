@@ -1,0 +1,208 @@
+/* Customer review cards — cream on navy, no photos */
+
+.testimonials-section--showcase {
+  background: var(--astro-dark, #08072b);
+  padding: clamp(3.75rem, 7vw, 5rem) clamp(1.25rem, 5vw, 4rem) clamp(4.5rem, 8vw, 6rem);
+  text-align: center;
+}
+
+.testimonials-showcase__title {
+  margin: 0 auto 0.85rem;
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2rem, 3.5vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #e8b84a;
+}
+
+.testimonials-showcase__subtitle {
+  margin: 0 auto 2.5rem;
+  max-width: 36rem;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+.testimonials-showcase__grid {
+  margin-top: 0;
+}
+
+.testimonial-quote-grid {
+  --review-card-gap: clamp(1.25rem, 2.5vw, 1.75rem);
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--review-card-gap);
+  max-width: 1240px;
+  margin: 2.5rem auto 0;
+  padding: 0 clamp(1.25rem, 5vw, 4rem) 3rem;
+  list-style: none;
+}
+
+.testimonials-section--dark .testimonial-quote-grid {
+  max-width: var(--astro-container, 1200px);
+  margin-top: 2.75rem;
+}
+
+.testimonial-quote-grid > * {
+  display: flex;
+  min-width: 0;
+}
+
+/* —— Card —— */
+.review-card {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-height: 280px;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: #fdf9f3;
+  text-align: left;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
+}
+
+.review-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.review-card__quote {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #c9a227;
+}
+
+.review-card__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  color: #c9a227;
+}
+
+.review-card__star--empty {
+  color: rgba(201, 162, 39, 0.28);
+}
+
+.review-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1 1 auto;
+}
+
+.review-card__text {
+  margin: 0;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #2a2a2a;
+}
+
+.review-card__text-hi {
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(26, 43, 76, 0.1);
+  font-family: 'Noto Serif Devanagari', var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #4a4a4a;
+}
+
+.review-card__footer {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.review-card__name {
+  display: block;
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.35;
+  color: #1a2b4c;
+}
+
+.review-card__name::before {
+  content: '\2014\00a0';
+  font-weight: 400;
+  color: #a68b5b;
+}
+
+/* Staggered reveal */
+.reveal-visible .review-card {
+  animation: reviewCardSettle 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--review-index, 0) * 0.1s);
+}
+
+@keyframes reviewCardSettle {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* —— Responsive —— */
+@media (max-width: 1024px) {
+  .testimonial-quote-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial-quote-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    max-width: none;
+    margin-top: 2rem;
+    padding: 0 1rem 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .testimonial-quote-grid > * {
+    flex: 0 0 min(18.5rem, 82vw);
+    scroll-snap-align: start;
+  }
+
+  .review-card {
+    min-height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-visible .review-card {
+    animation: none;
+  }
+
+  .review-card:hover {
+    transform: none;
+  }
+}

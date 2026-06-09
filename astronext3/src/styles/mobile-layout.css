@@ -1,0 +1,833 @@
+/* Mobile layout — 412px artboards: Mobile.svg, Astrologer-Mobile.svg, Astrologer-Details-Mobile.svg */
+
+@media (max-width: 768px) {
+  .hero-left {
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .hero-title,
+  .hero-subtitle {
+    text-align: center !important;
+    margin-inline: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --site-gutter-x: 1.25rem;
+    --nav-padding-x: 1.25rem;
+    --footer-pad-x: 1.25rem;
+    --nav-logo-height: clamp(2.75rem, 12vw, 3.15rem);
+    --nav-logo-height-compact: clamp(2rem, 8.5vw, 2.35rem);
+    --nav-logo-max-width: min(20rem, 82vw);
+    --mobile-content-max: 23.125rem;
+  }
+
+  /* —— Nav: logo left, actions right (~20px gutters) —— */
+  .nav-header.nav-header--home,
+  .nav-header--overlay,
+  .nav-header--inner {
+    box-sizing: border-box !important;
+    padding-block: 0.75rem !important;
+    padding-inline: 1.25rem !important;
+    min-height: auto !important;
+    align-items: center !important;
+    overflow: visible !important;
+  }
+
+  .nav-header.nav-header--home.scrolled,
+  .nav-header--overlay.scrolled,
+  .nav-header--inner.scrolled {
+    /* Same height when scrolled — prevents top clip during shrink */
+    min-height: auto !important;
+    padding-block: 0.75rem !important;
+    overflow: visible !important;
+  }
+
+  .nav-header__shell {
+    align-items: center !important;
+    gap: 0.5rem;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .nav-header.scrolled .nav-header__shell .logo-container .site-logo--header .site-logo-img,
+  .nav-header.scrolled .site-logo--header.site-logo--compact .site-logo-img {
+    height: clamp(2.75rem, 12vw, 3.15rem) !important;
+    max-width: min(10.5rem, 48vw) !important;
+  }
+
+  .nav-header__shell .logo-container {
+    align-self: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .nav-right-container {
+    align-items: center !important;
+    align-self: center !important;
+    gap: 0.55rem !important;
+    flex-shrink: 0;
+  }
+
+  .nav-header--home .nav-login-link {
+    padding: 0.38rem 0.8rem !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .nav-hamburger {
+    align-self: center;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .nav-actions .action-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  /* —— Home hero —— */
+  .hero-fold {
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .hero-fold .hero-section {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+
+  .hero-section {
+    min-height: auto !important;
+    padding: 1.25rem 1.25rem 0 !important;
+    grid-template-columns: 1fr !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    row-gap: 1.35rem !important;
+    overflow-x: clip !important;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: min(var(--mobile-content-max), calc(100vw - 2.5rem));
+    margin-inline: auto;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-bottom: 0.5rem !important;
+    margin-bottom: 0 !important;
+    text-align: center !important;
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-inline: auto;
+  }
+
+  .hero-title,
+  .hero-subtitle {
+    text-align: center !important;
+    margin-inline: auto !important;
+    width: 100%;
+  }
+
+  .hero-whatsapp-cta.whatsapp-badge-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: min(22rem, calc(100vw - 2.5rem)) !important;
+    margin-inline: auto !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .hero-title {
+    font-size: clamp(1.7rem, 7.8vw, 2.15rem) !important;
+    margin-bottom: 0.65rem !important;
+    line-height: 1.22 !important;
+  }
+
+  .hero-title .hero-title-line {
+    white-space: normal;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem !important;
+    margin-bottom: 0.85rem !important;
+    max-width: 100% !important;
+    line-height: 1.5 !important;
+    text-wrap: pretty;
+  }
+
+  /* Keep overlapping WhatsApp bubble on narrow screens */
+  .hero-whatsapp-cta .whatsapp-badge {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 1rem 0 2.85rem !important;
+    min-height: 3.25rem !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero-whatsapp-cta .whatsapp-icon-circle {
+    left: 2px !important;
+    width: 46px !important;
+    height: 46px !important;
+    border-width: 2.5px !important;
+  }
+
+  .hero-whatsapp-cta .whatsapp-icon-circle svg {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+  }
+
+  .hero-whatsapp-cta .whatsapp-badge-text {
+    margin-left: 0.1rem !important;
+    white-space: normal !important;
+    text-align: left !important;
+    font-size: clamp(0.8125rem, 3.6vw, 0.95rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  .hero-right {
+    width: 100%;
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+  }
+
+  .hero-visual-stack {
+    width: min(100%, 20rem) !important;
+    max-width: calc(100vw - 2.5rem) !important;
+    min-height: clamp(240px, 68vw, 300px) !important;
+    margin-inline: auto !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    align-items: end !important;
+    justify-items: center !important;
+    left: auto;
+    right: auto;
+  }
+
+  .hero-wheel-layer {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Wheel centered in stack — sits behind the woman */
+  .hero-zodiac-spin {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    top: 56% !important;
+    width: min(92%, 17.5rem) !important;
+    max-width: 17.5rem !important;
+    margin-inline: auto !important;
+    transform-origin: 50% 50% !important;
+  }
+
+  .hero-visual-stack::before {
+    left: 50% !important;
+    width: min(16rem, 76vw) !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .hero-woman-layer {
+    align-self: end !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .hero-woman-cutout {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-woman-layer .hero-woman-fg,
+  .hero-woman-layer .hero-woman-fg--generated,
+  .hero-fold .hero-woman-layer .hero-woman-fg,
+  .hero-fold .hero-woman-layer .hero-woman-fg--generated {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    transform: scale(1.04) translateZ(0) !important;
+    transform-origin: bottom center !important;
+    margin-inline: auto !important;
+    margin-top: auto !important;
+    object-position: bottom center !important;
+  }
+
+  .hero-fold > .hero-ticker-bar,
+  .hero-ticker-bar {
+    min-height: var(--astro-ticker-h, 63px) !important;
+    padding-inline: 1.25rem !important;
+  }
+
+  .hero-ticker-text {
+    font-size: clamp(0.9rem, 2.8vw, 1.05rem) !important;
+    line-height: 1.35 !important;
+  }
+
+  /* —— Home: horizontal card rails (reference peek layout) —— */
+  .testimonials-section--dark {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .testimonials-section--dark .testimonial-grid,
+  .testimonials-section--dark .testimonial-quote-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 1rem;
+    max-width: none;
+    margin-top: 2rem;
+    padding: 0 1.25rem 1.5rem;
+    scroll-padding-inline: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .testimonials-section--dark .testimonial-card--dark,
+  .testimonials-section--dark .testimonial-quote-grid > * {
+    flex: 0 0 min(17.625rem, 78vw);
+    scroll-snap-align: start;
+  }
+
+  .testimonials-section--dark .review-card {
+    min-height: 17.5rem;
+  }
+
+  .products-slider-grid--pdf:not(.shop-cards-grid) {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 1rem;
+    max-width: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+  }
+
+  .products-slider-grid--pdf:not(.shop-cards-grid) .product-card--pdf {
+    flex: 0 0 min(16.125rem, 72vw);
+    scroll-snap-align: start;
+  }
+
+  .devotion-section,
+  .cosmic-section,
+  .puja-promo-section,
+  .why-app-section,
+  .faq-section--pdf,
+  .products-section {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  /* —— Devotion phone + WhatsApp CTA —— */
+  .devotion-section {
+    padding-top: 3rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  .devotion-section .devotion-title {
+    font-size: clamp(1.85rem, 8vw, 2.35rem) !important;
+    margin-bottom: 0.65rem !important;
+  }
+
+  .devotion-section .devotion-subtitle {
+    font-size: 1.05rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .devotion-section .devotion-body {
+    margin-bottom: 1.75rem !important;
+    font-size: 0.9375rem !important;
+  }
+
+  .devotion-phone-stage {
+    min-height: auto !important;
+  }
+
+  .devotion-phone-wrap {
+    width: min(272px, calc(100vw - 2.5rem));
+    max-width: min(272px, calc(100vw - 2.5rem));
+    padding-bottom: 0;
+    gap: 0.85rem;
+  }
+
+  .devotion-phone-wrap .wa-phone {
+    width: 272px;
+    max-width: 272px;
+    transform: scale(min(1, calc((100vw - 2.5rem) / 272)));
+    transform-origin: top center;
+    margin-bottom: calc(-1 * (1 - min(1, calc((100vw - 2.5rem) / 272))) * 26rem);
+  }
+
+  .devotion-wave-glow {
+    width: min(340px, 90vw) !important;
+    height: min(340px, 90vw) !important;
+  }
+
+  .devotion-phone-wrap .devotion-whatsapp-cta {
+    position: static !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: min(22rem, calc(100vw - 2.5rem)) !important;
+    max-width: 100% !important;
+    margin-top: 0.5rem !important;
+  }
+
+  .devotion-phone-wrap .devotion-whatsapp-cta:hover {
+    transform: translateY(-2px) !important;
+  }
+
+  /* —— Why Astronext.ai —— */
+  .why-app-section {
+    padding-top: 3rem !important;
+  }
+
+  .why-app-title {
+    font-size: clamp(1.85rem, 8vw, 2.35rem) !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .why-app-inner {
+    gap: 1.5rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .why-app-phone-crop {
+    height: auto !important;
+    max-width: min(260px, calc(100vw - 2.5rem));
+    overflow: visible !important;
+  }
+
+  .why-app-section .app-qr-phone {
+    padding-bottom: 0 !important;
+    transform: none !important;
+  }
+
+  .why-app-section.reveal-visible .app-qr-phone {
+    animation: phoneRiseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  }
+
+  .why-app-section .app-qr-screen {
+    min-height: auto !important;
+    padding: 1.25rem 1rem 1.1rem !important;
+  }
+
+  .why-app-section .app-qr-brand .site-logo-img {
+    max-width: 168px !important;
+  }
+
+  .why-app-section .app-qr-code {
+    width: 136px !important;
+    height: 136px !important;
+  }
+
+  .why-app-section .why-feature-list {
+    gap: 1.1rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .why-app-section .why-feature-item {
+    gap: 0.75rem !important;
+    font-size: 0.9rem;
+  }
+
+  .why-contact-row {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+  }
+
+  .cosmic-visual {
+    min-height: 320px;
+  }
+
+  /* —— Kundali Patra hero —— */
+  .kundali-fold .kundali-hero {
+    padding: 5.25rem 1.25rem 0 !important;
+    min-height: 0 !important;
+  }
+
+  .kundali-fold .kundali-hero__grid {
+    min-height: 0 !important;
+    gap: 0.75rem !important;
+    text-align: center !important;
+  }
+
+  .kundali-hero {
+    padding: 5.25rem 1.25rem 0 !important;
+    min-height: auto !important;
+  }
+
+  .kundali-hero__grid {
+    min-height: auto !important;
+    gap: 1rem !important;
+    text-align: center !important;
+  }
+
+  .kundali-hero__copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    text-align: center !important;
+  }
+
+  .kundali-page .kundali-hero__title,
+  .kundali-hero__tagline,
+  .kundali-hero__desc {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+
+  .kundali-fold .kundali-hero__visual,
+  .kundali-hero__visual {
+    margin-inline: auto !important;
+    width: min(100%, 26rem) !important;
+    max-width: min(26rem, 94vw) !important;
+  }
+
+  .kundali-fold .kundali-hero__wheel,
+  .kundali-hero__wheel {
+    width: min(94%, 22rem) !important;
+    max-width: 22rem !important;
+    max-height: 22rem !important;
+    margin-inline: auto !important;
+    object-position: center !important;
+  }
+
+  .kundali-page .kundali-ticker.hero-ticker-bar {
+    padding-inline: 1.25rem !important;
+  }
+
+  /* —— Astrologers list page —— */
+  .astrologers-page {
+    --astro-gutter: 1.25rem;
+  }
+
+  .astrologers-hero {
+    padding: 6.25rem 1.25rem 0 !important;
+    min-height: auto !important;
+  }
+
+  .astrologers-hero__grid {
+    min-height: auto !important;
+    gap: 1rem !important;
+    padding-bottom: 0 !important;
+  }
+
+  .astrologers-page .astrologers-hero__title {
+    font-size: clamp(1.65rem, 7.5vw, 2rem) !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .astrologers-hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-bottom: 0 !important;
+    text-align: center !important;
+  }
+
+  .astrologers-page .astrologers-hero__title,
+  .astrologers-page .astrologers-hero__desc {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+
+  .astrologers-hero__visual {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 391 / 243;
+    margin-inline: auto;
+  }
+
+  .astrologers-hero__img {
+    mix-blend-mode: normal;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .astrologers-page .hero-ticker-bar.astrologers-ticker {
+    padding-inline: 1.25rem !important;
+  }
+
+  body.jg-store-detail-active .nav-hamburger,
+  body.astro-detail-active .nav-hamburger,
+  body.jg-pdp-active .nav-hamburger {
+    display: inline-flex !important;
+  }
+
+  body.jg-store-detail-active .nav-header__nav-desktop,
+  body.astro-detail-active .nav-header__nav-desktop,
+  body.jg-pdp-active .nav-header__nav-desktop {
+    display: none !important;
+  }
+
+  .jg-store-page--detail .detail-ref-page__back,
+  .astrologers-page--detail .astro-detail-breadcrumb {
+    margin-top: 0.15rem;
+  }
+
+  .astrologers-intro,
+  .astrologers-main {
+    padding-inline: 1.25rem;
+  }
+
+  .astrologers-page .astrologers-experts-grid {
+    grid-template-columns: 1fr;
+    max-width: var(--mobile-content-max);
+    gap: 3.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .astro-expert-card {
+    max-width: var(--mobile-content-max);
+  }
+
+  .astrologers-testimonials {
+    padding-inline: 1.25rem;
+  }
+
+  .astrologers-testimonials__grid.testimonial-quote-grid,
+  .astrologers-testimonials__grid {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 1rem;
+    max-width: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2.5rem;
+  }
+
+  .astrologers-testimonials__grid > * {
+    flex: 0 0 min(17.625rem, 78vw);
+    scroll-snap-align: start;
+  }
+
+  .astrologers-testimonials__grid .review-card {
+    min-height: 17.5rem;
+    max-width: none;
+  }
+
+  /* —— Astrologer detail —— */
+  .astro-detail-page {
+    --astro-detail-gutter: 1.25rem;
+  }
+
+  .astro-detail-page__inner.site-shell {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .astro-detail-hero {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .astro-detail-hero__copy {
+    order: 2;
+  }
+
+  .astro-detail-hero__visual {
+    order: 1;
+    justify-self: center;
+    align-self: center;
+    max-width: min(12.5rem, 72vw);
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .astro-detail-hero__frame {
+    padding: 0.5rem;
+    border-radius: 16px;
+  }
+
+  .astro-detail-hero__share-btn {
+    top: 0.65rem;
+    right: 0.65rem;
+    left: auto;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .astro-detail-hero__live {
+    top: 0.65rem;
+    left: 0.65rem;
+    right: auto;
+  }
+
+  .astro-detail-hero__portrait,
+  .astro-detail-hero__frame .jg-product-img-fallback {
+    max-height: 16.5rem;
+    aspect-ratio: 3 / 4;
+  }
+
+  .astro-detail-hero__name {
+    font-size: clamp(1.65rem, 7.5vw, 2rem) !important;
+  }
+
+  .astro-detail-hero__tagline {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .astro-detail-cta-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: 1.25rem;
+    text-align: center;
+  }
+
+  .astro-detail-cta-bar__price-block,
+  .astro-detail-cta-bar__lang {
+    text-align: center;
+  }
+
+  .astro-detail-cta-bar__lang-list {
+    white-space: normal;
+  }
+
+  .astro-detail-cta-bar__btn {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.9rem 1.25rem;
+    font-size: 0.75rem;
+  }
+
+  .astro-detail-also__grid {
+    grid-template-columns: 1fr;
+    max-width: var(--mobile-content-max);
+    margin-inline: auto;
+  }
+
+  .astro-profile-card__surface {
+    max-width: var(--mobile-content-max);
+    margin-inline: auto;
+  }
+
+  /* —— Footer —— */
+  .footer-inner {
+    padding-inline: 1.25rem;
+  }
+
+  .footer-top-row {
+    grid-template-columns: 1fr;
+    row-gap: 1rem;
+  }
+
+  .footer-top-logo__img {
+    width: min(15rem, 82vw);
+    transform: scale(1.02);
+  }
+
+  .footer-legal-inline {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.85rem;
+  }
+}
+
+/* Tablet / phone header — keep height stable on scroll */
+@media (max-width: 768px) {
+  .nav-header.nav-header--home,
+  .nav-header--overlay,
+  .nav-header--inner {
+    min-height: auto !important;
+    align-items: center !important;
+    overflow: visible !important;
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px)) !important;
+  }
+
+  .nav-header.nav-header--home,
+  .nav-header.nav-header--home.scrolled {
+    position: sticky !important;
+    top: 0 !important;
+  }
+
+  .nav-header.nav-header--home.scrolled,
+  .nav-header--overlay.scrolled,
+  .nav-header--inner.scrolled {
+    min-height: auto !important;
+    padding-block: max(0.75rem, env(safe-area-inset-top, 0px)) 0.75rem !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .nav-header__shell,
+  .nav-header.scrolled .nav-header__shell {
+    min-height: auto !important;
+    overflow: visible !important;
+    align-items: center !important;
+  }
+
+  .nav-header .site-logo--header .site-logo-img,
+  .nav-header.scrolled .site-logo--header .site-logo-img,
+  .nav-header.scrolled .nav-header__shell .logo-container .site-logo--header .site-logo-img,
+  .nav-header.scrolled .site-logo--header.site-logo--compact .site-logo-img {
+    height: clamp(2.5rem, 11vw, 2.85rem) !important;
+    transition: none !important;
+  }
+
+  .nav-header--home .logo-container .site-logo-img {
+    transition: none !important;
+  }
+
+  .nav-header__shell {
+    align-items: center !important;
+  }
+
+  .page-view--home .hero-section {
+    padding-top: 1.25rem !important;
+  }
+}

@@ -1,0 +1,1086 @@
+/* Hero section — pixel match to AstroNext reference (1440 artboard) */
+
+:root {
+  --hero-navy: #1a237e;
+  --hero-navy-deep: #121a5c;
+  --hero-navy-cta: #1a1a40;
+  --hero-purple-nav: #512d81;
+  --hero-wheel-gold: #d4af37;
+  --hero-gold: #b8944a;
+  --hero-bg-base: #fffafb;
+  --hero-bg-mid: #f7edf2;
+  --hero-bg-edge: #f2e6ec;
+  --hero-text-body: #333333;
+  --hero-text-nav: #2e2648;
+  /* Home fold: hero + navy ticker — match Kundali / Astrologers / Divine Store (63px) */
+  --hero-ticker-height: var(--astro-ticker-h, 63px);
+  --hero-ticker-overlap: 0px;
+  --hero-content-nudge: 1.5rem;
+  --hero-cta-clearance: 1.25rem;
+  --hero-ticker-gutter: var(--astro-gutter, clamp(1.25rem, 6.94vw, 100px));
+}
+
+/* Home first screen: hero + navy ticker — exactly one viewport tall */
+.hero-fold {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  max-height: 100svh;
+  overflow: hidden;
+  background: var(--hero-bg-base, #fffafb);
+  box-sizing: border-box;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.hero-fold .hero-section {
+  height: 100%;
+  min-height: 100% !important;
+  max-height: 100%;
+  box-sizing: border-box;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: end;
+  align-content: stretch;
+  padding-bottom: calc(var(--hero-ticker-height) + var(--hero-cta-clearance)) !important;
+  overflow-x: clip;
+  overflow-y: visible !important;
+  /* Clean reference wash — soft pink left, white right */
+  background-image:
+    linear-gradient(to right, rgba(252, 210, 224, 0.34) 0%, rgba(255, 248, 251, 0.55) 34%, rgba(255, 255, 255, 0.96) 58%, #ffffff 100%) !important;
+}
+
+/* Left column: keep CTA fully above the navy ticker */
+.hero-fold .hero-section .hero-left {
+  align-self: end;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.hero-fold .hero-section .hero-right {
+  height: 100%;
+  min-height: 0;
+  align-self: stretch;
+  align-items: flex-end;
+  justify-content: center;
+  /* Reclaim clearance on the right only — left CTA stays above the ticker */
+  margin-bottom: calc(-1 * var(--hero-cta-clearance));
+}
+
+.hero-fold .hero-visual-stack {
+  height: auto;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.hero-fold .hero-zodiac-spin {
+  top: 34%;
+}
+
+.hero-fold > .hero-ticker-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 !important;
+  z-index: 8;
+  width: 100%;
+  min-height: var(--hero-ticker-height);
+  height: var(--hero-ticker-height);
+  padding: 0 var(--hero-ticker-gutter) !important;
+  overflow: visible;
+  animation: none;
+  transform: none;
+}
+
+/* Sub-pixel bleed only — must not overlap the hero CTA */
+.hero-fold > .hero-ticker-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -3px;
+  height: 4px;
+  background: var(--astro-ticker-bg, var(--astro-navy, #19004d));
+  pointer-events: none;
+}
+
+/* —— Header (reference: transparent over hero, fixed so it stays visible on scroll) —— */
+.nav-header.nav-header--home {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  overflow: visible !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  padding: var(--nav-padding-y, 1.25rem) var(--nav-padding-x, clamp(1.5rem, 5vw, 4.5rem)) !important;
+  min-height: var(--nav-height, 6.5rem) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  z-index: 1000 !important;
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+.nav-header.nav-header--home.scrolled {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  overflow: visible !important;
+  background: var(--nav-header-bg-scrolled, rgba(255, 255, 255, 0.98)) !important;
+  backdrop-filter: blur(16px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(120%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 4px 30px rgba(119, 78, 171, 0.04) !important;
+  /* Keep same dimensions as un-scrolled — only surface color changes */
+  padding: var(--nav-padding-y, 1.25rem) var(--nav-padding-x, clamp(1.5rem, 5vw, 4.5rem)) !important;
+  min-height: var(--nav-height, 6.5rem) !important;
+  align-items: center !important;
+}
+
+.nav-header--home .nav-right-container {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: var(--nav-link-gap, 2rem) !important;
+  max-width: min(72vw, 920px) !important;
+  min-width: 0;
+  flex-wrap: nowrap !important;
+}
+
+.nav-header--home .logo-container {
+  align-self: center !important;
+  margin-top: 0 !important;
+}
+
+.nav-header--home .logo-container .site-logo-img {
+  transition: height 0.25s ease !important;
+}
+
+@media (max-width: 768px) {
+  .nav-header--home .logo-container .site-logo-img {
+    transition: none !important;
+  }
+}
+
+/* Icons styling on top right */
+.nav-header--home .nav-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--nav-icon-gap, 1.5rem) !important;
+}
+
+.nav-header--home .nav-actions .action-btn {
+  color: #110729 !important; /* Sleek dark color */
+  background: none !important;
+  border: none !important;
+  padding: 0.2rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  box-shadow: none !important;
+}
+
+.nav-header--home .nav-actions .action-btn:hover {
+  transform: translateY(-1px) !important;
+  opacity: 0.75 !important;
+}
+
+/* Nav Menu links styling */
+.nav-header--home .nav-menu {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--nav-link-gap, 2rem) !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.nav-header--home .nav-link {
+  color: #2e2648 !important;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+  padding: 0.35rem 0 !important;
+  border-radius: 0 !important;
+  transition: color 0.2s ease !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+
+.nav-header--home .nav-link::after {
+  content: none !important;
+  display: none !important;
+}
+
+.nav-header--home .nav-link:hover {
+  color: #110729 !important;
+  background: transparent !important;
+}
+
+.nav-header--home .nav-link.active {
+  background: transparent !important;
+  color: #110729 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 5px !important;
+  padding: 0.35rem 0 !important;
+}
+
+/* —— Hero block —— */
+.hero-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.98fr 1.02fr;
+  align-items: end;
+  gap: 0.5rem 2.5rem;
+  min-height: calc(100svh - var(--hero-ticker-height) + var(--hero-ticker-overlap));
+  max-height: none;
+  padding: clamp(8rem, 12vw, 9.25rem) clamp(2rem, 4.5vw, 4.5rem) 0 !important;
+  margin: 0 !important;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  overflow-x: clip;
+  overflow-y: hidden; /* prevent hover/reveal shifts from showing a gap above ticker */
+  background-image:
+    linear-gradient(to right, rgba(252, 210, 224, 0.34) 0%, rgba(255, 248, 251, 0.55) 34%, rgba(255, 255, 255, 0.96) 58%, #ffffff 100%) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  isolation: isolate;
+}
+
+/* Pink dust / sparkle layers (reference hero) */
+.hero-stardust {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-stardust__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 32% at 16% 6%, rgba(255, 255, 255, 0.55) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 55% at 8% 42%, rgba(252, 198, 214, 0.22) 0%, transparent 54%),
+    radial-gradient(ellipse 80% 60% at 92% 28%, rgba(255, 255, 255, 0.65) 0%, transparent 50%);
+  opacity: 0.85;
+}
+
+.hero-stardust__dust,
+.hero-stardust__dust--alt,
+.hero-stardust__dust--fine,
+.hero-stardust__grain,
+.hero-stardust__haze {
+  display: none;
+}
+
+.hero-stardust__mist {
+  position: absolute;
+  inset: -8%;
+  background-image:
+    radial-gradient(ellipse 85% 65% at 62% 36%, rgba(255, 255, 255, 0.42) 0%, transparent 56%),
+    radial-gradient(ellipse 58% 52% at 12% 42%, rgba(245, 165, 200, 0.22) 0%, transparent 52%),
+    radial-gradient(ellipse 52% 46% at 88% 65%, rgba(255, 255, 255, 0.35) 0%, transparent 48%);
+  filter: blur(22px);
+  opacity: 0.55;
+}
+
+.hero-stardust__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 55% at 55% 42%, rgba(255, 255, 255, 0.5) 0%, transparent 52%),
+    radial-gradient(ellipse 52% 46% at 14% 46%, rgba(255, 220, 235, 0.24) 0%, transparent 50%);
+  opacity: 0.5;
+}
+
+.hero-stardust__dust {
+  position: absolute;
+  inset: -12%;
+  background-size: 300px 300px;
+  background-repeat: repeat;
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  animation: hero-dust-drift 90s linear infinite;
+}
+
+.hero-stardust__dust--alt {
+  background-size: 220px 220px;
+  opacity: 0.72;
+  mix-blend-mode: soft-light;
+  animation: hero-dust-drift-alt 120s linear infinite reverse;
+  transform: rotate(2deg) scale(1.05);
+}
+
+.hero-stardust__dust--fine {
+  background-size: 160px 160px;
+  opacity: 0.55;
+  mix-blend-mode: color-burn;
+  animation: hero-dust-drift 65s linear infinite reverse;
+  filter: blur(0.3px);
+}
+
+.hero-stardust__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+@keyframes hero-dust-drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-120px, -60px);
+  }
+}
+
+@keyframes hero-dust-drift-alt {
+  from {
+    transform: rotate(2deg) scale(1.04) translate(0, 0);
+  }
+  to {
+    transform: rotate(2deg) scale(1.04) translate(80px, 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stardust__dust,
+  .hero-stardust__dust--alt,
+  .hero-stardust__dust--fine {
+    animation: none;
+    transition: none;
+  }
+}
+
+.hero-section::before,
+.hero-section::after {
+  content: none;
+  display: none;
+}
+
+/* —— Left column —— */
+.hero-left {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  min-width: 0;
+  padding: 0.5rem 0 0;
+  padding-left: clamp(0.75rem, 2vw, 1.75rem);
+  padding-right: clamp(0.5rem, 2vw, 1.5rem);
+  max-width: none;
+}
+
+.hero-title {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(2.35rem, 3.65vw, 3.75rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--hero-navy) !important;
+  -webkit-text-fill-color: var(--hero-navy) !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 1.15rem !important;
+}
+
+.hero-title .hero-title-line {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hero-title .hero-title-line {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-fold,
+  .hero-fold .hero-section,
+  .page-section {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  .hero-section {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero-left {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: 0 !important;
+    margin-inline: auto !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    overflow-x: clip;
+  }
+
+  .hero-title {
+    font-size: clamp(1.65rem, 7.5vw, 2.05rem) !important;
+    line-height: 1.24 !important;
+    margin-bottom: 0.65rem !important;
+    text-align: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding-inline: 0 !important;
+    overflow-wrap: break-word;
+  }
+
+  .hero-title .hero-title-line {
+    white-space: normal !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 0.85rem !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-inline: 0 !important;
+    text-align: center !important;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+    box-sizing: border-box !important;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0.35rem;
+    padding-inline: 0;
+    box-sizing: border-box;
+  }
+
+  .hero-whatsapp-cta.whatsapp-badge-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+  }
+
+  .hero-whatsapp-cta .whatsapp-badge {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 1rem 0 3rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero-whatsapp-cta .whatsapp-icon-circle {
+    left: 2px !important;
+  }
+}
+
+.hero-title-second {
+  display: inline !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .hero-title-second {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    min-height: auto !important;
+  }
+
+  .hero-left {
+    padding-left: 0 !important;
+  }
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+
+.hero-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.65rem;
+  border-radius: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: #0f052d;
+  color: #fff;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-primary-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(15, 5, 45, 0.25);
+}
+
+.hero-secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.35rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--hero-navy, #1c064f);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--hero-navy, #1c064f);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif) !important;
+  font-size: clamp(1rem, 1.2vw, 1.125rem) !important;
+  line-height: 1.6 !important;
+  color: #5c5c6a !important;
+  max-width: 32rem !important;
+  margin-bottom: 2rem !important;
+  font-weight: 400 !important;
+}
+
+/* WhatsApp pill CTA — overlapping green bubble + navy pill (hero + devotion) */
+.hero-whatsapp-cta.whatsapp-badge-wrapper {
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 0;
+  transition: transform 0.25s ease;
+}
+
+.hero-whatsapp-cta:hover {
+  transform: translateY(-2px);
+}
+
+.hero-whatsapp-cta .whatsapp-badge {
+  background: #1a1a40 !important;
+  border: 2px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: 999px !important;
+  padding: 0 2.15rem 0 3.5rem !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  box-shadow:
+    0 10px 30px rgba(15, 5, 45, 0.32),
+    0 0 12px rgba(255, 255, 255, 0.06) inset !important;
+  transition: box-shadow 0.25s ease !important;
+}
+
+.hero-whatsapp-cta:hover .whatsapp-badge {
+  box-shadow:
+    0 14px 34px rgba(15, 5, 45, 0.38),
+    0 0 14px rgba(255, 255, 255, 0.08) inset !important;
+}
+
+.hero-whatsapp-cta .whatsapp-icon-circle {
+  position: absolute !important;
+  left: -10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 58px !important;
+  height: 58px !important;
+  background: #25d366 !important;
+  color: #ffffff !important;
+  border: 3px solid #ffffff !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
+  animation: none !important;
+  z-index: 2;
+}
+
+.hero-whatsapp-cta .whatsapp-icon-circle svg {
+  width: 28px !important;
+  height: 28px !important;
+  fill: currentColor !important;
+}
+
+.hero-whatsapp-cta .whatsapp-badge-text {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif) !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: 0.02em !important;
+  margin-left: 0.15rem !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+
+/* —— Right column: wheel + woman —— */
+.hero-right {
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+  height: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  overflow: visible;
+}
+
+.hero-visual-stack {
+  position: relative;
+  width: min(100%, 720px);
+  max-width: 720px;
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  display: grid;
+  grid-template: 1fr / 1fr;
+  align-items: end;
+  justify-items: center;
+  overflow: visible;
+  padding-bottom: 0;
+  isolation: isolate;
+}
+
+/* Soft neutral hub behind wheel + upper body (reference) */
+.hero-visual-stack::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  width: min(560px, 82%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 252, 254, 0.55) 42%,
+    transparent 72%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-wheel-layer {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero-woman-layer {
+  grid-area: 1 / 1;
+  align-self: end;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.hero-zodiac-spin {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: min(96%, 535px);
+  max-width: 535px;
+  aspect-ratio: 1;
+  z-index: 1;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  animation: hero-zodiac-spin 120s linear infinite;
+  will-change: transform;
+}
+
+@keyframes hero-zodiac-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+.hero-zodiac-spin .zodiac-wheel-bg.zodiac-wheel-svg {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto;
+  display: block;
+  color: #c9a227 !important;
+  opacity: 0.95 !important;
+  mix-blend-mode: normal !important;
+  animation: none !important;
+  filter: drop-shadow(0 0 1px rgba(201, 162, 39, 0.35)) !important;
+}
+
+.hero-woman-cutout {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  line-height: 0;
+}
+
+.hero-woman-layer .hero-woman-fg,
+.hero-woman-layer .hero-woman-fg--generated {
+  position: relative !important;
+  z-index: 2 !important;
+  display: block !important;
+  width: 126% !important;
+  max-width: min(580px, 60vw) !important;
+  min-width: 280px;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: bottom center !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  transform: scale(1.16) translateZ(0) !important;
+  transform-origin: bottom center;
+  margin: 0 auto !important;
+  margin-bottom: 0 !important;
+  pointer-events: none;
+}
+
+.hero-fold .hero-woman-layer .hero-woman-fg,
+.hero-fold .hero-woman-layer .hero-woman-fg--generated {
+  margin-bottom: 0 !important;
+  transform: scale(1.16) translateY(var(--hero-content-nudge)) translateZ(0) !important;
+}
+
+.hero-section .zodiac-wheel-bg.zodiac-wheel-svg {
+  color: #c9a227 !important;
+  opacity: 0.95 !important;
+}
+
+/* —— Hero bottom bar (reference: centered italic serif) —— */
+.hero-fold .hero-section + .hero-ticker-bar {
+  margin-top: 0 !important;
+}
+
+.hero-section + .hero-ticker-bar {
+  margin-top: calc(-1 * var(--hero-ticker-overlap, 0px)) !important;
+}
+
+.hero-ticker-bar {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 var(--hero-ticker-gutter, var(--astro-gutter, clamp(1.25rem, 6.94vw, 100px))) !important;
+  background: var(--astro-ticker-bg, var(--astro-navy, #19004d)) !important;
+  border: none !important;
+  box-shadow: none !important;
+  position: relative;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  min-height: var(--hero-ticker-height, var(--astro-ticker-h, 63px));
+  height: auto;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* Cover sub-pixel gap below viewport (above OS taskbar) */
+.hero-fold > .hero-ticker-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 4px;
+  background: var(--astro-ticker-bg, var(--astro-navy, #19004d));
+  pointer-events: none;
+}
+
+.hero-ticker-text {
+  margin: 0 auto;
+  padding: 0;
+  width: 100%;
+  max-width: 56rem;
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.96);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  word-break: normal;
+  box-sizing: border-box;
+}
+
+/* Legacy ticker hooks (other pages) */
+.hero-section + .ticker-footer,
+.page-section > .ticker-footer:not(.hero-ticker-bar) {
+  margin-top: 0 !important;
+}
+
+.app-container .space-sparkles {
+  display: none;
+}
+
+/* Logo sizing lives in site-logo.css */
+
+@media (max-width: 1024px) {
+  .hero-fold {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .hero-fold .hero-section {
+    height: auto;
+    min-height: auto !important;
+    max-height: none;
+    grid-template-rows: auto;
+    align-items: stretch;
+    padding-bottom: 0 !important;
+    overflow-y: hidden;
+  }
+
+  .hero-fold .hero-section .hero-left {
+    align-self: auto;
+  }
+
+  .hero-fold .hero-section .hero-right {
+    height: auto;
+    align-self: auto;
+    align-items: flex-end;
+  }
+
+  .hero-fold .hero-visual-stack {
+    min-height: clamp(260px, 78vw, 360px);
+  }
+
+  .hero-fold > .hero-ticker-bar {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    margin-top: 0 !important;
+  }
+
+  .nav-header--home {
+    --nav-link-gap: 1.35rem;
+    --nav-icon-gap: 1.15rem;
+  }
+
+  .nav-header--home .nav-right-container {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: var(--nav-link-gap, 1.35rem) !important;
+  }
+
+  .nav-header--home .nav-menu {
+    gap: var(--nav-link-gap, 1.35rem) !important;
+  }
+
+  .nav-header.nav-header--home,
+  .nav-header.nav-header--home.scrolled {
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    padding: var(--nav-padding-y, 0.75rem) var(--nav-padding-x, clamp(1.25rem, 5vw, 4rem)) !important;
+    align-items: center !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  .nav-header.nav-header--home.scrolled {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    text-align: center;
+    min-height: auto;
+    padding: 1.25rem var(--nav-padding-x, clamp(1.25rem, 5vw, 4rem)) 0 !important;
+    gap: 0;
+    row-gap: 1.35rem;
+  }
+
+  .hero-left {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 0.85rem;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero-right {
+    order: 2;
+    min-height: 0;
+    height: auto;
+    align-self: auto;
+    padding-top: 0;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero-title {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-subtitle {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-whatsapp-cta.whatsapp-badge-wrapper {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-whatsapp-cta .whatsapp-badge {
+    max-width: min(22rem, calc(100vw - 2.5rem));
+    padding: 0 1.25rem 0 3rem !important;
+    height: auto !important;
+    min-height: 3.25rem !important;
+  }
+
+  .hero-whatsapp-cta .whatsapp-icon-circle {
+    left: -6px !important;
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  .hero-whatsapp-cta .whatsapp-badge-text {
+    font-size: clamp(0.875rem, 3.8vw, 1rem) !important;
+    white-space: normal;
+    line-height: 1.25;
+    text-align: left;
+  }
+
+  .hero-visual-stack {
+    width: min(100%, 26rem);
+    min-height: clamp(260px, 78vw, 360px);
+    max-width: min(26rem, 94vw);
+    margin-top: 0;
+    padding-top: 0.35rem;
+    padding-bottom: 0;
+    margin-inline: auto;
+    justify-items: center;
+  }
+
+  .hero-zodiac-spin {
+    left: 50%;
+    top: 54%;
+    width: min(94%, 22rem);
+    max-width: 22rem;
+    transform-origin: 50% 50%;
+  }
+
+  .hero-woman-layer .hero-woman-fg,
+  .hero-woman-layer .hero-woman-fg--generated {
+    max-height: none !important;
+    min-width: 0 !important;
+    width: 112% !important;
+    max-width: 100% !important;
+    transform: scale(1.12) translateZ(0) !important;
+    transform-origin: bottom center !important;
+    margin-inline: auto !important;
+    object-position: bottom center !important;
+  }
+
+  .hero-fold .hero-woman-layer .hero-woman-fg,
+  .hero-fold .hero-woman-layer .hero-woman-fg--generated {
+    transform: scale(1.12) translateZ(0) !important;
+  }
+
+  .hero-visual-stack::before {
+    top: 50%;
+    width: min(20rem, 88vw);
+  }
+
+  .hero-fold > .hero-ticker-bar,
+  .hero-ticker-bar {
+    min-height: var(--astro-ticker-h, 63px);
+    padding-inline: 1.25rem !important;
+  }
+
+  .hero-ticker-text {
+    font-size: clamp(0.9rem, 2.8vw, 1.05rem) !important;
+    line-height: 1.35;
+  }
+}

@@ -1,0 +1,113 @@
+/* Site logo */
+
+.logo-container {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  flex-shrink: 0;
+  min-width: 0;
+  line-height: 0;
+  text-decoration: none;
+  background: transparent;
+}
+
+.nav-header--home .logo-container,
+.nav-header--overlay .logo-container {
+  background: transparent !important;
+}
+
+.logo-container:hover {
+  transform: none;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  line-height: 0;
+  background: transparent;
+}
+
+.site-logo-img {
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+  background: transparent !important;
+  border: none;
+  box-shadow: none;
+}
+
+/* Header — horizontal lockup, height-driven */
+.site-logo--header .site-logo-img,
+.nav-header .site-logo--header .site-logo-img,
+.logo-container .site-logo--header .site-logo-img {
+  height: var(--nav-logo-height, 6.25rem) !important;
+  width: auto !important;
+  max-width: var(--nav-logo-max-width, 30rem) !important;
+  min-height: 0;
+}
+
+.site-logo--header.site-logo--compact .site-logo-img {
+  height: var(--nav-logo-height-compact, 5.25rem) !important;
+}
+
+.site-logo--phone .site-logo-img {
+  height: clamp(2rem, 10vw, 2.5rem);
+  width: auto;
+  max-width: min(12rem, 85%);
+}
+
+.site-logo--footer {
+  display: block;
+  width: 100%;
+}
+
+.site-logo--footer .site-logo-img {
+  width: 100%;
+  height: auto;
+  object-position: left top;
+}
+
+.app-container:has(.auth-page) .nav-header .logo-container {
+  align-self: center;
+  margin: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .site-logo--header .site-logo-img,
+  .logo-container .site-logo--header .site-logo-img {
+    max-width: min(10.5rem, 48vw) !important;
+  }
+
+  /* Mobile header: full lockup — scaled to fit, never clipped */
+  .nav-header__shell .logo-container {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 8.75rem);
+  }
+
+  .nav-header__shell .logo-container .site-logo--header {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .nav-header__shell .logo-container .site-logo--header .site-logo-img {
+    height: clamp(2.75rem, 12vw, 3.15rem) !important;
+    width: auto !important;
+    max-width: min(10.5rem, 48vw) !important;
+    object-fit: contain;
+    object-position: left center;
+    clip-path: none;
+    transform: none;
+  }
+
+  .nav-header.scrolled .nav-header__shell .logo-container .site-logo--header .site-logo-img,
+  .site-logo--header.site-logo--compact .site-logo-img {
+    height: clamp(2.75rem, 12vw, 3.15rem) !important;
+    max-width: min(10.5rem, 48vw) !important;
+  }
+}
