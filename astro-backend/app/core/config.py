@@ -57,6 +57,7 @@ class Settings(BaseSettings):
     PAYU_RSA_PRIVATE_KEY: str = os.getenv("PAYU_RSA_PRIVATE_KEY", "")
     FRONTEND_BASE_URL: str = os.getenv("FRONTEND_BASE_URL", "http://localhost:3000")
     BACKEND_BASE_URL: str = os.getenv("BACKEND_BASE_URL", "http://localhost:8000")
+    ASTROLOGER_PROFILE_FORM_URL: str = os.getenv("ASTROLOGER_PROFILE_FORM_URL", "")
 
     # Shopify Admin API (order sync after PayU payment)
     SHOPIFY_MYSHOPIFY_DOMAIN: str = os.getenv("SHOPIFY_MYSHOPIFY_DOMAIN", "")

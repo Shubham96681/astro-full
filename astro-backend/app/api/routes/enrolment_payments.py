@@ -69,6 +69,7 @@ async def init_enrolment_payment(body: EnrolmentInitRequest):
         "experience": body.experience.strip(),
         "city": body.city.strip(),
         "plan": body.plan.strip(),
+        "referred_by": body.referred_by.strip(),
         "amount_inr": amount_inr,
         "status": "pending",
         "mihpayid": None,

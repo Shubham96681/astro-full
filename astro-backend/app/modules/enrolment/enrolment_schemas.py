@@ -11,6 +11,7 @@ class EnrolmentInitRequest(BaseModel):
     experience: str = ""
     city: str = ""
     plan: str = "Silver — ₹3,999/yr"
+    referred_by: str = ""
 
 
 class EnrolmentInitResponse(BaseModel):

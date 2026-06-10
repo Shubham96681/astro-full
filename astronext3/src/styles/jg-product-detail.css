@@ -109,27 +109,52 @@
 .astro-detail-cta-bar__book {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  align-items: flex-end;
+  gap: 10px;
+  align-items: stretch;
+  min-width: 0;
+  width: 100%;
 }
 
 .astro-detail-duration {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 340px;
 }
 
 .astro-detail-duration__opt {
-  padding: 5px 12px;
-  border: 1.5px solid rgba(255,255,255,0.25);
+  padding: 8px 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
   border-radius: 20px;
   background: transparent;
-  color: rgba(255,255,255,0.75);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 12px;
   font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
   cursor: pointer;
   transition: all 0.15s;
+}
+
+@media (min-width: 1025px) {
+  .astro-detail-cta-bar__book {
+    align-items: flex-end;
+    width: auto;
+    max-width: 360px;
+  }
+
+  .astro-detail-duration {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: none;
+  }
+
+  .astro-detail-duration__opt {
+    flex: 0 0 auto;
+    text-align: center;
+  }
 }
 .astro-detail-duration__opt.is-active,
 .astro-detail-duration__opt:hover {

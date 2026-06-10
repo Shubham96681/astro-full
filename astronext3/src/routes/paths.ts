@@ -32,6 +32,7 @@ export type AppTab =
   | 'jgstore'
   | 'cart'
   | 'astrologers'
+  | 'enrol'
   | 'login'
   | 'signup'
   | 'dashboard';
@@ -96,8 +97,14 @@ export function isDivineStoreProductPath(pathname: string): boolean {
   return /^\/divine-store\/product\/\d+$/.test(normalizePath(pathname));
 }
 
+export function isAstrologerEnrolPath(pathname: string): boolean {
+  const path = normalizePath(pathname);
+  return path === ROUTES.astrologersJoin || path.startsWith(`${ROUTES.astrologersJoin}/`);
+}
+
+/** @deprecated Use isAstrologerEnrolPath */
 export function isAstrologersJoinPath(pathname: string): boolean {
-  return normalizePath(pathname) === ROUTES.astrologersJoin;
+  return isAstrologerEnrolPath(pathname);
 }
 
 export function isAstrologerDetailPath(pathname: string): boolean {
@@ -113,7 +120,10 @@ export function pathnameToTab(pathname: string): AppTab {
   if (path === ROUTES.kundali || path.startsWith(`${ROUTES.kundali}/`)) {
     return 'kundali';
   }
-  if (path === ROUTES.astrologers || path === ROUTES.astrologersJoin || isAstrologerDetailPath(path)) {
+  if (isAstrologerEnrolPath(path)) {
+    return 'enrol';
+  }
+  if (path === ROUTES.astrologers || isAstrologerDetailPath(path)) {
     return 'astrologers';
   }
   if (path === ROUTES.divineStore || isDivineStoreProductPath(path)) {
@@ -156,6 +166,8 @@ export function tabToPath(tab: AppTab): AppRoutePath {
       return ROUTES.kundali;
     case 'astrologers':
       return ROUTES.astrologers;
+    case 'enrol':
+      return ROUTES.astrologersJoin;
     case 'jgstore':
       return ROUTES.divineStore;
     case 'estore':

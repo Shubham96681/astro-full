@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import DashboardShell from '@/components/dashboard/DashboardShell';
+import AdminAstrologerPricing from '@/components/dashboard/AdminAstrologerPricing';
 import DashboardStatGrid from '@/components/dashboard/DashboardStatGrid';
 import { useAuth } from '@/context/AuthContext';
 import {
@@ -141,7 +142,7 @@ export default function AdminDashboard() {
                 <tr>
                   <th>Name</th>
                   <th>Specialty</th>
-                  <th>Rate/min</th>
+                  <th>15 min</th>
                   <th>Rating</th>
                   <th>Status</th>
                 </tr>
@@ -151,7 +152,12 @@ export default function AdminDashboard() {
                   <tr key={a.slug}>
                     <td>{a.name}</td>
                     <td>{a.specialty}</td>
-                    <td>₹{a.price_per_minute}</td>
+                    <td>
+                      ₹
+                      {a.session_prices?.['15'] != null
+                        ? a.session_prices['15'].toLocaleString('en-IN')
+                        : Math.round(a.price_per_minute * 15).toLocaleString('en-IN')}
+                    </td>
                     <td>{a.rating.toFixed(2)}</td>
                     <td>
                       <span className={`dashboard-badge dashboard-badge--${a.online ? 'completed' : 'pending'}`}>
@@ -164,6 +170,10 @@ export default function AdminDashboard() {
             </table>
           </div>
         </section>
+      </div>
+
+      <div style={{ marginTop: '1.5rem' }}>
+        <AdminAstrologerPricing />
       </div>
     </DashboardShell>
   );

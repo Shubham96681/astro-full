@@ -67,6 +67,7 @@ export type AstrologerListRow = {
   consultations: number;
   exp: number;
   price_per_minute: number;
+  session_prices?: Record<string, number>;
   online: boolean;
   languages: string;
   avatar: string;
@@ -138,6 +139,24 @@ async function authFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function fetchAdminDashboard() {
   return authFetch<AdminDashboardData>('/admin/dashboard');
+}
+
+export type AstrologerSessionPricesPatch = {
+  session_prices: Record<string, number>;
+};
+
+/** Option A — update fixed session prices in OpenSearch (admin). */
+export function updateAstrologerSessionPrices(
+  astrologerId: string,
+  session_prices: Record<string, number>,
+) {
+  return authFetch<{ id: string; session_prices: Record<string, number> }>(
+    `/admin/astrologers/${encodeURIComponent(astrologerId)}`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ session_prices } satisfies AstrologerSessionPricesPatch),
+    },
+  );
 }
 
 export function fetchAstrologerDashboard() {

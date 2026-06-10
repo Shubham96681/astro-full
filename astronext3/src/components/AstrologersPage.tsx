@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { canonicalAstrologerSlug } from '@/lib/astrologerSlug';
@@ -11,6 +11,8 @@ import { imageSrc } from '@/lib/imageSrc';
 import type { Astrologer } from '../content/astrologersData';
 import { useAstrologers } from '@/hooks/useAstrologers';
 import { fetchAstrologerByParam } from '@/lib/astrologersApi';
+import { astrologerParamMatches } from '@/lib/astrologerParamMatch';
+import { scrollToPageTopAfterNav } from '@/lib/scrollToPageTop';
 import { HeroStardust } from './HeroStardust';
 import { ASTROLOGERS_HERO_DESC, HERO_TICKER_TEXT, TESTIMONIALS } from '../content/siteCopy';
 import AstrologerBlockCard from './AstrologerBlockCard';
@@ -46,26 +48,33 @@ export default function AstrologersPage() {
       setSelected(undefined);
       return;
     }
-    const fromList = astrologers.find(
-      (a) =>
-        a.slug === astrologerIdParam ||
-        canonicalAstrologerSlug(a.slug, a.name) === astrologerIdParam ||
-        String(a.id) === astrologerIdParam,
+
+    const fromList = astrologers.find((a) =>
+      astrologerParamMatches({ id: String(a.id), slug: a.slug, name: a.name }, astrologerIdParam),
     );
     if (fromList) {
       setSelected(fromList);
-      return;
     }
-    // Fetch immediately for direct URL navigation so we don't flash the listing page
-    // while waiting for the astrologer list query to finish.
-    fetchAstrologerByParam(astrologerIdParam).then((a) => {
-      if (cancelled) return;
-      if (!a) router.replace(ROUTES.astrologers);
-      else setSelected(a);
-    });
+
+    // Only hit single-astrologer API after the list has finished loading.
+    if (!fromList && !listLoading) {
+      fetchAstrologerByParam(astrologerIdParam).then((a) => {
+        if (cancelled) return;
+        if (a) {
+          setSelected(a);
+        } else {
+          router.replace(ROUTES.astrologers);
+        }
+      });
+    }
 
     return () => { cancelled = true; };
   }, [astrologerIdParam, astrologers, listLoading, router]);
+
+  useLayoutEffect(() => {
+    if (!astrologerIdParam) return;
+    scrollToPageTopAfterNav();
+  }, [astrologerIdParam]);
 
   useEffect(() => {
     if (!astrologerIdParam || !selected) return;
@@ -83,7 +92,9 @@ export default function AstrologersPage() {
     setAstrologersPage(1);
   }, [astrologers.length]);
 
-  const goToAstrologer = (astro: Astrologer) => router.push(astrologerDetailPath(astro));
+  const goToAstrologer = (astro: Astrologer) => {
+    router.push(astrologerDetailPath(astro), { scroll: false });
+  };
   const goToListing = () => router.push(ROUTES.astrologers);
 
   const startChat = (astro: Astrologer) => {
@@ -190,6 +201,7 @@ export default function AstrologersPage() {
     return (
       <div className="astrologers-page astrologers-page--detail">
         <AstrologerDetail
+          key={selected.id}
           astrologer={selected}
           allAstrologers={astrologers}
           onBack={goToListing}

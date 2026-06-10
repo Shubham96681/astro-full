@@ -2,11 +2,6 @@
 
 /* Hero portrait — no card frame, profile-style image */
 .astro-enrol .hero-visual {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
   background: none;
   border: none;
   box-shadow: none;
@@ -25,36 +20,69 @@
   box-shadow: none;
 }
 
-/* Enrol modal — fit viewport, scroll form column, crisp logo */
-.astro-enrol .overlay {
-  align-items: center !important;
-  justify-content: center;
-  padding: max(0.75rem, 2vh) !important;
+/* Enrol modal — full viewport overlay, scrollable form column */
+.astro-enrol .overlay:not(.open),
+.enrol-modal-shell .overlay:not(.open) {
+  display: none !important;
+  pointer-events: none !important;
 }
 
-.astro-enrol .modal {
+.astro-enrol .overlay.open,
+.enrol-modal-shell .overlay.open {
+  display: flex !important;
+  pointer-events: auto !important;
+}
+
+.astro-enrol .overlay,
+.enrol-modal-shell .overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2500 !important;
+  align-items: center !important;
+  justify-content: center;
+  padding: max(0.75rem, env(safe-area-inset-top, 0px)) max(0.75rem, 2vw)
+    max(0.75rem, env(safe-area-inset-bottom, 0px)) !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.astro-enrol .modal,
+.enrol-modal-shell .modal {
+  position: relative;
   grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
   width: min(100%, 56rem) !important;
   max-width: 56rem !important;
-  max-height: min(86dvh, 36rem) !important;
+  max-height: min(92dvh, calc(100dvh - 5rem)) !important;
+  margin: auto;
   border-radius: 18px !important;
+  overflow: hidden;
 }
 
 .astro-enrol .modal-aside,
-.astro-enrol .modal-body {
+.astro-enrol .modal-body,
+.enrol-modal-shell .modal-aside,
+.enrol-modal-shell .modal-body {
   min-height: 0;
 }
 
-.astro-enrol .modal-aside {
-  display: flex !important;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 1.65rem 1.5rem 1.65rem !important;
-  gap: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+.astro-enrol .modal-aside,
+.enrol-modal-shell .modal-aside {
+  display: none !important;
+}
+
+@media (min-width: 760px) {
+  .astro-enrol .modal-aside,
+  .enrol-modal-shell .modal-aside {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 1.65rem 1.5rem 1.65rem !important;
+    gap: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 .astro-enrol .modal-aside__brand {
@@ -112,12 +140,15 @@
   margin-bottom: 0.15rem;
 }
 
-.astro-enrol .modal-body {
+.astro-enrol .modal-body,
+.enrol-modal-shell .modal-body {
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  max-height: min(86dvh, 36rem) !important;
-  padding: 1.25rem 1.25rem 1.5rem !important;
+  height: 100%;
+  min-height: 0;
+  max-height: none !important;
+  padding: 3.25rem 1.25rem 1.75rem !important;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -190,8 +221,11 @@
 }
 
 @media (min-width: 760px) {
-  .astro-enrol .modal {
+  .astro-enrol .modal,
+  .enrol-modal-shell .modal {
+    display: grid !important;
     grid-template-columns: 0.78fr 1.22fr !important;
+    max-height: min(92dvh, calc(100dvh - 3rem)) !important;
   }
 
   .astro-enrol .modal-aside {
@@ -202,8 +236,11 @@
     max-width: 13.5rem;
   }
 
-  .astro-enrol .modal-body {
-    padding: 1.35rem 1.35rem 1.65rem !important;
+  .astro-enrol .modal-body,
+  .enrol-modal-shell .modal-body {
+    max-height: min(92dvh, calc(100dvh - 3rem)) !important;
+    overflow-y: auto !important;
+    padding: 3.25rem 1.35rem 1.65rem !important;
   }
 }
 
@@ -238,6 +275,16 @@
     gap: 1rem !important;
   }
 
+  .astro-enrol .hero-visual {
+    align-items: center;
+    width: 100%;
+  }
+
+  .astro-enrol .hero-promo {
+    justify-content: flex-end;
+    width: min(100%, 22rem);
+  }
+
   .astro-enrol .hero .eyebrow {
     text-align: center;
     white-space: normal;
@@ -245,12 +292,19 @@
     max-width: 100%;
   }
 
-  .astro-enrol .hero h1 {
-    font-size: clamp(1.55rem, 7.2vw, 2rem) !important;
-    line-height: 1.28 !important;
+  .astro-enrol .hero h1,
+  .astro-enrol .hero .enrol-hero-title {
+    font-size: clamp(1.65rem, 7.5vw, 2.05rem) !important;
+    line-height: 1.24 !important;
     text-align: center !important;
     text-wrap: pretty;
-    letter-spacing: -0.01em !important;
+    letter-spacing: -0.02em !important;
+    color: var(--hero-navy, #1a237e) !important;
+    -webkit-text-fill-color: var(--hero-navy, #1a237e) !important;
+  }
+
+  .astro-enrol .hero .enrol-hero-line {
+    white-space: normal !important;
   }
 
   .astro-enrol .hero p.lead {
@@ -448,15 +502,51 @@
   }
 
   /* —— Enrol modal —— */
-  .astro-enrol .modal {
-    width: 100% !important;
-    max-width: 100% !important;
-    max-height: min(88dvh, 34rem) !important;
-    border-radius: 16px !important;
+  .astro-enrol .overlay,
+  .enrol-modal-shell .overlay {
+    align-items: center !important;
+    justify-content: center !important;
+    padding: max(0.5rem, env(safe-area-inset-top, 0px)) max(0.5rem, env(safe-area-inset-right, 0px))
+      max(0.5rem, env(safe-area-inset-bottom, 0px)) max(0.5rem, env(safe-area-inset-left, 0px)) !important;
   }
 
-  .astro-enrol .modal-body {
-    max-height: min(88dvh, 34rem) !important;
+  .astro-enrol .modal-aside,
+  .enrol-modal-shell .modal-aside {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    pointer-events: none !important;
+  }
+
+  .astro-enrol .modal,
+  .enrol-modal-shell .modal {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: min(92dvh, calc(100dvh - 1rem)) !important;
+    border-radius: 14px !important;
+    margin: auto !important;
+  }
+
+  .astro-enrol .modal-body,
+  .enrol-modal-shell .modal-body {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: min(92dvh, calc(100dvh - 1rem)) !important;
+    padding-top: 3.25rem !important;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .astro-enrol .modal .modal-close,
+  .enrol-modal-shell .modal .modal-close {
+    top: max(0.5rem, env(safe-area-inset-top, 0px));
+    right: max(0.5rem, env(safe-area-inset-right, 0px));
   }
 
   .astro-enrol .form-row {

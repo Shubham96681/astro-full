@@ -269,6 +269,72 @@
   color: var(--dash-navy);
 }
 
+.dashboard-panel--wide {
+  width: 100%;
+}
+
+.dashboard-panel__sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--dash-muted);
+  line-height: 1.45;
+  max-width: 52rem;
+}
+
+.dashboard-code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  background: #f3f0f8;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.dashboard-inline-error {
+  margin: 0 1.25rem 0.75rem;
+  font-size: 0.85rem;
+  color: #c62828;
+}
+
+.dashboard-btn--sm {
+  padding: 0.4rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.dashboard-table--pricing .dashboard-table__name {
+  font-weight: 600;
+  min-width: 10rem;
+}
+
+.dashboard-table__actions {
+  white-space: nowrap;
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.dashboard-price-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--dash-muted);
+}
+
+.dashboard-price-input__field {
+  width: 4.5rem;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--dash-border);
+  border-radius: 6px;
+  font-family: var(--dash-font-sans);
+  font-size: 0.85rem;
+  color: #1a1a1a;
+}
+
+.dashboard-price-input__field:focus {
+  outline: 2px solid rgba(85, 44, 131, 0.25);
+  border-color: var(--dash-purple);
+}
+
 .dashboard-table-wrap {
   overflow-x: auto;
 }

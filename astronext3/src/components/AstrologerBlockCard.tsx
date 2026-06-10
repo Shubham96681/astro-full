@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { astrologerDetailPath } from '@/routes/paths';
-import { formatPerMinutePrice, type Astrologer } from '@/content/astrologersData';
+import { formatListingSessionPrice } from '@/content/astrologerPricing';
+import type { Astrologer } from '@/content/astrologersData';
 import JgProductImage from '@/components/JgProductImage';
 import AstrologerCardShareButton from '@/components/AstrologerCardShareButton';
 
@@ -25,7 +26,7 @@ export default function AstrologerBlockCard({ astro }: AstrologerBlockCardProps)
         </div>
         <div className="astro-profile-card__body">
           <h3 className="astro-profile-card__name">{astro.name}</h3>
-          <span className="astro-profile-card__price">{formatPerMinutePrice(astro.pricePerMinute)}</span>
+          <span className="astro-profile-card__price">{formatListingSessionPrice(astro)}</span>
         </div>
       </Link>
     </article>

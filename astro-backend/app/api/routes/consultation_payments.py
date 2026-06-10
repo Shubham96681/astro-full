@@ -7,6 +7,8 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import RedirectResponse
 
 from app.core.config import settings
+from app.modules.astrologers.astrologer_service import astrologer_service
+from app.modules.astrologers.pricing import enrich_session_prices, session_price_for_duration
 from app.modules.billing import billing_model
 from app.modules.billing.billing_schemas import (
     ConsultationInitRequest,
@@ -66,9 +68,30 @@ def _make_txnid() -> str:
     return f"CONS{secrets.token_hex(8).upper()}"[:25]
 
 
-def _amount_str(price_per_minute: float, duration_minutes: int) -> str:
-    total = price_per_minute * duration_minutes
-    return f"{total:.2f}"
+def _amount_str(total_inr: float) -> str:
+    return f"{total_inr:.2f}"
+
+
+async def _resolve_consultation_amount(body: ConsultationInitRequest) -> tuple[float, float]:
+    """Return (total_inr, price_per_minute) validated against stored astrologer pricing."""
+    client_total = body.price_per_minute * body.duration_minutes
+    astro = await astrologer_service.get_by_id(body.astrologer_id)
+    if astro is None:
+        return client_total, body.price_per_minute
+
+    session_prices = enrich_session_prices(astro.model_dump())
+    expected = session_price_for_duration(session_prices, body.duration_minutes)
+    if expected is None:
+        return client_total, body.price_per_minute
+
+    if abs(expected - client_total) > 0.5:
+        raise HTTPException(
+            400,
+            f"Price mismatch for {body.duration_minutes} min consultation (expected ₹{expected:.0f})",
+        )
+
+    ppm = expected / body.duration_minutes if body.duration_minutes else body.price_per_minute
+    return expected, ppm
 
 
 def _ensure_payu() -> None:
@@ -81,8 +104,9 @@ async def init_consultation_payment(body: ConsultationInitRequest):
     _ensure_payu()
 
     txnid = _make_txnid()
-    amount = _amount_str(body.price_per_minute, body.duration_minutes)
-    amount_paise = int(round(body.price_per_minute * body.duration_minutes * 100))
+    total_inr, price_per_minute = await _resolve_consultation_amount(body)
+    amount = _amount_str(total_inr)
+    amount_paise = int(round(total_inr * 100))
     email = body.email.strip() or f"{body.phone}@astronext.local"
     firstname = (body.customer_name.strip().split()[0] if body.customer_name.strip() else "User")[:60]
     productinfo = f"Consultation with {body.astrologer_name}"[:100]
@@ -93,7 +117,7 @@ async def init_consultation_payment(body: ConsultationInitRequest):
         "astrologer_id": body.astrologer_id,
         "astrologer_name": body.astrologer_name,
         "astrologer_slug": body.astrologer_slug,
-        "price_per_minute": body.price_per_minute,
+        "price_per_minute": price_per_minute,
         "duration_minutes": body.duration_minutes,
         "amount_paise": amount_paise,
         "phone": body.phone,

@@ -40,8 +40,8 @@ const NAV_ITEMS = [
   { to: ROUTES.home, label: 'Home', end: true },
   { to: ROUTES.kundali, label: 'Kundali Patra' },
   { to: ROUTES.astrologers, label: 'Astrologers' },
-  { to: ROUTES.astrologersJoin, label: 'Join as Astrologer', end: true },
   { to: ROUTES.divineStore, label: 'Divine Store' },
+  { to: ROUTES.astrologersJoin, label: 'Join as Astrologer', end: true },
 ] as const;
 
 export default function SiteHeader({
@@ -181,6 +181,7 @@ export default function SiteHeader({
             aria-expanded={menuOpen}
             aria-controls="site-mobile-nav"
             onClick={() => setMenuOpen((open) => !open)}
+            suppressHydrationWarning
           >
             {menuOpen ? <X size={24} strokeWidth={2} /> : <Menu size={24} strokeWidth={2} />}
           </button>

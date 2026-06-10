@@ -190,7 +190,12 @@ class OpenSearchClientManager:
         )
 
     async def get_document(self, index: str, doc_id: str) -> Optional[dict]:
-        from opensearchpy.exceptions import NotFoundError
+        """Return document source, or None if missing / invalid id (slug lookups use search)."""
+        try:
+            from opensearchpy.exceptions import NotFoundError
+        except ImportError:
+            logger.warning("opensearchpy not installed — get_document unavailable")
+            return None
         try:
             client = self.get_client()
             result = await self._call(client.get, index=index, id=doc_id)
@@ -198,8 +203,8 @@ class OpenSearchClientManager:
         except NotFoundError:
             return None
         except Exception as exc:
-            logger.error("get_document('%s', '%s') failed: %s", index, doc_id, exc)
-            raise
+            logger.warning("get_document('%s', '%s'): %s", index, doc_id, exc)
+            return None
 
     async def search(self, index: str, query: dict) -> dict:
         client = self.get_client()

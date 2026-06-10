@@ -113,7 +113,11 @@ async def delete_astrologer(astrologer_id: str):
 @router.get("/{astrologer_id}", response_model=AstrologerResponse)
 async def get_astrologer(astrologer_id: str):
     """Get an astrologer by ID."""
-    astrologer = await astrologer_service.get_by_id(astrologer_id)
+    try:
+        astrologer = await astrologer_service.get_by_id(astrologer_id)
+    except Exception as exc:
+        logger.error("get_astrologer failed for %s: %s", astrologer_id, exc)
+        raise HTTPException(status_code=500, detail="Failed to load astrologer") from exc
     if astrologer is None:
         raise HTTPException(status_code=404, detail="Astrologer not found")
     return astrologer

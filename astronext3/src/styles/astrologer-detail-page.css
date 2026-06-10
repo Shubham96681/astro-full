@@ -1,5 +1,9 @@
 /* Astrologer detail — astronext.ai product profile reference */
 
+#astro-detail-top {
+  scroll-margin-top: 0;
+}
+
 .astro-detail-page {
   --astro-detail-bg: #fdf9f3;
   --astro-detail-navy: #1a2b4c;
@@ -468,11 +472,19 @@ body.astro-detail-active .nav-header .action-btn {
 /* Responsive */
 @media (max-width: 1024px) {
   .astro-detail-cta-bar {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .astro-detail-cta-bar__price-block,
+  .astro-detail-cta-bar__lang,
+  .astro-detail-cta-bar__book {
+    width: 100%;
+    max-width: 360px;
   }
 
   .astro-detail-cta-bar__btn {
-    grid-column: 1 / -1;
     width: 100%;
   }
 
@@ -515,10 +527,18 @@ body.astro-detail-active .nav-header .action-btn {
   .astro-detail-cta-bar {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     gap: 1rem;
     text-align: center;
     border-radius: 1.25rem;
+  }
+
+  .astro-detail-cta-bar__price-block,
+  .astro-detail-cta-bar__lang,
+  .astro-detail-cta-bar__book {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
   }
 
   .astro-detail-cta-bar__price-block,
@@ -526,9 +546,18 @@ body.astro-detail-active .nav-header .action-btn {
     text-align: center;
   }
 
+  .astro-detail-cta-bar__book {
+    align-items: stretch;
+  }
+
+  .astro-detail-duration {
+    margin-inline: auto;
+  }
+
   .astro-detail-cta-bar__btn {
     width: 100%;
     max-width: 100%;
+    margin-inline: auto;
   }
 
   .astro-detail-cta-bar__lang-list {

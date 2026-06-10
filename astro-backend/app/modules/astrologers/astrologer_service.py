@@ -6,6 +6,12 @@ from datetime import datetime, timezone
 from typing import List, Optional
 
 from app.modules.astrologers.astrologer_repository import astrologer_repository
+from app.modules.astrologers.pricing import (
+    derive_session_prices,
+    enrich_session_prices,
+    normalize_session_prices,
+    price_per_minute_from_session_prices,
+)
 from app.modules.astrologers.astrologer_schemas import (
     AstrologerResponse,
     CreateAstrologerRequest,
@@ -40,8 +46,29 @@ def _slug_base(slug_or_param: str) -> str:
     return slug_or_param
 
 
+def _prepare_document(doc: dict) -> dict:
+    prepared = dict(doc)
+    session_prices = enrich_session_prices(prepared)
+    prepared["session_prices"] = session_prices
+    ppm = price_per_minute_from_session_prices(session_prices)
+    if ppm is not None:
+        prepared["price_per_minute"] = ppm
+    return prepared
+
+
 def _hits_to_responses(hits: list) -> List[AstrologerResponse]:
-    return [AstrologerResponse(**hit["_source"]) for hit in hits]
+    return [AstrologerResponse(**_prepare_document(hit["_source"])) for hit in hits]
+
+
+def _apply_pricing_updates(updates: dict) -> dict:
+    if "session_prices" not in updates:
+        return updates
+    session_prices = normalize_session_prices(updates["session_prices"])
+    updates["session_prices"] = session_prices
+    ppm = price_per_minute_from_session_prices(session_prices)
+    if ppm is not None:
+        updates["price_per_minute"] = ppm
+    return updates
 
 
 def _document_from_create(request: CreateAstrologerRequest, astrologer_id: str, slug: str, now: str) -> dict:
@@ -65,6 +92,7 @@ def _document_from_create(request: CreateAstrologerRequest, astrologer_id: str, 
         "total_reviews": request.total_reviews,
         "consultation_count": request.consultation_count,
         "price_per_minute": request.price_per_minute,
+        "session_prices": normalize_session_prices(request.session_prices),
         "consultation_price": request.consultation_price,
         "currency": request.currency,
         "consultation_duration_min": request.consultation_duration_min,
@@ -89,10 +117,13 @@ class AstrologerService:
         slug = f"{_slugify(request.display_name)}-{astrologer_id[:8]}"
         now = datetime.now(timezone.utc).isoformat()
         document = _document_from_create(request, astrologer_id, slug, now)
+        if not document.get("session_prices"):
+            document["session_prices"] = derive_session_prices(document["price_per_minute"])
+        document = _apply_pricing_updates(document)
 
         await astrologer_repository.create(astrologer_id, document)
         logger.info("Astrologer created: id=%s slug=%s", astrologer_id, slug)
-        return AstrologerResponse(**document)
+        return AstrologerResponse(**_prepare_document(document))
 
     async def update(
         self, astrologer_id: str, request: UpdateAstrologerRequest
@@ -111,13 +142,14 @@ class AstrologerService:
             ]
 
         if not updates:
-            return AstrologerResponse(**existing)
+            return AstrologerResponse(**_prepare_document(existing))
 
+        updates = _apply_pricing_updates(updates)
         updates["updated_at"] = datetime.now(timezone.utc).isoformat()
         await astrologer_repository.update(astrologer_id, updates)
         merged = {**existing, **updates}
         logger.info("Astrologer updated: id=%s", astrologer_id)
-        return AstrologerResponse(**merged)
+        return AstrologerResponse(**_prepare_document(merged))
 
     async def get_by_id(self, astrologer_id: str) -> Optional[AstrologerResponse]:
         doc = await astrologer_repository.get_by_id(astrologer_id)
@@ -127,7 +159,7 @@ class AstrologerService:
             doc = await astrologer_repository.get_by_slug_prefix(_slug_base(astrologer_id))
         if doc is None:
             return None
-        return AstrologerResponse(**doc)
+        return AstrologerResponse(**_prepare_document(doc))
 
     async def delete(self, astrologer_id: str) -> bool:
         existing = await astrologer_repository.get_by_id(astrologer_id)
