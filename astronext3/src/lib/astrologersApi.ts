@@ -1,5 +1,7 @@
 import type { Astrologer } from '@/content/astrologersData';
 import { bioToParagraphs } from '@/content/astrologerFullBios';
+import { normalizeSessionPrices, resolveAstrologerPricing } from '@/content/astrologerPricing';
+import { astrologerParamMatches } from '@/lib/astrologerParamMatch';
 import { canonicalAstrologerSlug } from '@/lib/astrologerSlug';
 
 const ASTRO_PROXY = '/api/astrologers';
@@ -21,6 +23,7 @@ export type ApiAstrologerPublic = {
   consultation_count: number;
   experience_years: number;
   price_per_minute: number;
+  session_prices?: Record<string, number> | null;
   is_live: boolean;
   languages: string[];
   specialities: { name: string; description: string }[];
@@ -44,7 +47,7 @@ export function mapAstrologerFromApi(row: ApiAstrologerPublic): Astrologer {
     bioToParagraphs(fullBio)[0] ||
     fullBio.slice(0, 280) ||
     'Experienced astrologer offering personalized Vedic guidance.';
-  return {
+  const mapped: Astrologer = {
     id: row.id,
     slug,
     name: row.display_name || row.name,
@@ -58,12 +61,14 @@ export function mapAstrologerFromApi(row: ApiAstrologerPublic): Astrologer {
     consultations: row.consultation_count,
     exp: row.experience_years,
     pricePerMinute: row.price_per_minute,
+    sessionPrices: normalizeSessionPrices(row.session_prices),
     online: row.is_live,
     languages: Array.isArray(row.languages) ? row.languages.join(', ') : row.languages,
     specialities: (row.specialities ?? []).map((s) => ({ title: s.name, description: s.description })),
     avatar: row.profile_image,
     portrait: row.cover_image ?? row.profile_image,
   };
+  return resolveAstrologerPricing(mapped);
 }
 
 export async function fetchAstrologersFromApi(): Promise<Astrologer[]> {
@@ -86,6 +91,16 @@ export async function fetchAstrologersFromApi(): Promise<Astrologer[]> {
   return json.data.map(mapAstrologerFromApi);
 }
 
+async function findAstrologerInList(param: string): Promise<Astrologer | undefined> {
+  const listRes = await fetch(`${ASTRO_PROXY}?page=1&size=100`, {
+    headers: { Accept: 'application/json' },
+  });
+  if (!listRes.ok) return undefined;
+  const json = (await listRes.json()) as ApiListResponse;
+  const row = json.data?.find((a) => astrologerParamMatches(a, param));
+  return row ? mapAstrologerFromApi(row) : undefined;
+}
+
 export async function fetchAstrologerByParam(param: string): Promise<Astrologer | undefined> {
   const res = await fetch(`/api/astrologers/${encodeURIComponent(param)}`, {
     headers: { Accept: 'application/json' },
@@ -93,6 +108,10 @@ export async function fetchAstrologerByParam(param: string): Promise<Astrologer 
   if (res.ok) {
     return mapAstrologerFromApi((await res.json()) as ApiAstrologerPublic);
   }
+
+  const fromList = await findAstrologerInList(param);
+  if (fromList) return fromList;
+
   if (useStaticAstrologerFallback) {
     const { resolveAstrologerParam } = await import('@/content/astrologersData');
     return resolveAstrologerParam(param);

@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { CheckCircle2, Download, ExternalLink } from 'lucide-react';
+import { CheckCircle2, ClipboardList, Download, ExternalLink, MessageCircle, Sparkles } from 'lucide-react';
 import {
   enrolmentInvoiceDownloadUrl,
   fetchEnrolmentStatus,
@@ -24,84 +24,91 @@ function EnrolmentSuccess() {
   const profileUrl = enrolment?.profile_form_url?.trim();
 
   return (
-    <section className="cart-page site-shell">
-      <div style={{ maxWidth: 560, margin: '4rem auto', textAlign: 'center' }}>
-        <CheckCircle2 size={56} color="#16a34a" style={{ margin: '0 auto 1.25rem' }} />
-        <h1 className="cart-page__title">Payment Successful!</h1>
-        {enrolment ? (
-          <>
-            <p>
-              Welcome, <strong>{enrolment.name}</strong>. Your founding astrologer seat is confirmed.
-            </p>
-            <p className="cart-page__subtitle">
-              Plan: <strong>{enrolment.plan}</strong> · Amount paid:{' '}
-              <strong>₹{enrolment.amount_inr.toLocaleString('en-IN')}</strong>
-            </p>
-          </>
-        ) : (
-          <p>Your payment was successful. Your founding seat is confirmed.</p>
-        )}
+    <section className="cart-page cart-page--enrol-success site-shell">
+      <div className="enrol-success">
+        <div className="enrol-success__hero">
+          <div className="enrol-success__icon" aria-hidden="true">
+            <CheckCircle2 size={52} strokeWidth={1.75} />
+          </div>
+          <p className="enrol-success__eyebrow">Payment confirmed</p>
+          <h1 className="enrol-success__title">Payment Successful!</h1>
+          {enrolment ? (
+            <>
+              <p className="enrol-success__lead">
+                Welcome, <strong>{enrolment.name}</strong>. Your founding astrologer seat is confirmed.
+              </p>
+              <p className="enrol-success__meta">
+                <span>
+                  Plan: <strong>{enrolment.plan}</strong>
+                </span>
+                <span className="enrol-success__meta-dot" aria-hidden="true">
+                  ·
+                </span>
+                <span>
+                  Paid: <strong>₹{enrolment.amount_inr.toLocaleString('en-IN')}</strong>
+                </span>
+              </p>
+            </>
+          ) : (
+            <p className="enrol-success__lead">Your payment was successful. Your founding seat is confirmed.</p>
+          )}
 
-        {txnid && (
-          <p className="cart-page__subtitle" style={{ fontSize: '0.8rem', color: '#888' }}>
-            Ref: {txnid}
+          {txnid && <p className="enrol-success__ref">Ref: {txnid}</p>}
+
+          {txnid && (
+            <a href={enrolmentInvoiceDownloadUrl(txnid)} className="enrol-success__invoice-btn" download>
+              <Download size={18} aria-hidden="true" />
+              Download invoice
+            </a>
+          )}
+        </div>
+
+        <div className="enrol-success-card">
+          <div className="enrol-success-card__glow" aria-hidden="true" />
+          <div className="enrol-success-card__head">
+            <span className="enrol-success-card__badge">
+              <Sparkles size={14} aria-hidden="true" />
+              Final step
+            </span>
+            <div className="enrol-success-card__icon" aria-hidden="true">
+              <ClipboardList size={26} strokeWidth={1.6} />
+            </div>
+          </div>
+
+          <h2 className="enrol-success-card__title">Complete your astrologer registration</h2>
+          <p className="enrol-success-card__text">
+            One last step — fill in the AstroNext.ai Astrologer Registration Form so our team can verify your
+            profile and contact you for onboarding.
           </p>
-        )}
 
-        {txnid && (
-          <a
-            href={enrolmentInvoiceDownloadUrl(txnid)}
-            className="cart-page__link"
-            style={{
-              marginTop: '1.5rem',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.75rem 1.25rem',
-              border: '1px solid #ddd',
-              borderRadius: '8px',
-            }}
-            download
-          >
-            <Download size={18} />
-            Download invoice
-          </a>
-        )}
+          <ul className="enrol-success-card__list">
+            <li>Share your experience, specialisations &amp; city</li>
+            <li>Our team reviews and reaches out within 24 hours</li>
+            <li>
+              <MessageCircle size={15} aria-hidden="true" />
+              Invoice copy sent to your WhatsApp
+            </li>
+          </ul>
 
-        <div
-          style={{
-            marginTop: '2rem',
-            padding: '1.25rem',
-            borderRadius: '12px',
-            background: '#f8f4ff',
-            textAlign: 'left',
-          }}
-        >
-          <h2 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>Complete your profile</h2>
-          <p className="cart-page__subtitle" style={{ marginBottom: '1rem' }}>
-            One last step — fill in your professional details so we can set up your AstroNext brand page.
-            A copy of your invoice has also been sent to your WhatsApp number.
-          </p>
           {profileUrl ? (
             <a
               href={profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="cart-page__link"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}
+              className="enrol-success-card__cta"
             >
-              <ExternalLink size={18} />
-              Open profile form
+              <ExternalLink size={18} aria-hidden="true" />
+              Open Astrologer Registration Form
             </a>
           ) : (
-            <p className="cart-page__subtitle" style={{ fontSize: '0.85rem' }}>
+            <p className="enrol-success-card__pending">
               Our team will share the profile form link on WhatsApp shortly.
             </p>
           )}
         </div>
 
-        <Link href={ROUTES.astrologersJoin} className="cart-page__link" style={{ marginTop: '2rem', display: 'inline-block' }}>
-          Back to enrolment page
+        <Link href={ROUTES.astrologersJoin} className="enrol-success__back">
+          Back to enrollment page
         </Link>
       </div>
     </section>

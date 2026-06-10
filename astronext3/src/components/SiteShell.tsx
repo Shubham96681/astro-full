@@ -10,10 +10,15 @@ import WhatsAppChatButton from '@/components/WhatsAppChatButton';
 import FloatingCartBar from '@/components/FloatingCartBar';
 import CheckoutPaySticky from '@/components/CheckoutPaySticky';
 import FooterSocialLinks from '@/components/FooterSocialLinks';
-import logoHeaderLockup from '@/assets/logos/logo-header-lockup.svg';
-import { imageSrc } from '@/lib/imageSrc';
+const FOOTER_LOGO_SRC = '/brand/astronext-full-logo-enrol.svg';
 import { getNavLogoThemeFromPath } from '@/content/logoThemes';
-import { isAstrologerDetailPath, isAstrologersJoinPath, isHeroOverlayPath, pathnameToTab, ROUTES } from '@/routes/paths';
+import {
+  isAstrologerDetailPath,
+  isAstrologerEnrolPath,
+  isHeroOverlayPath,
+  pathnameToTab,
+  ROUTES,
+} from '@/routes/paths';
 import {
   FOOTER_ABOUT,
   FOOTER_CONTACT_INTRO,
@@ -24,16 +29,16 @@ import { CartProvider, useCart } from '@/context/CartContext';
 import { CheckoutStickyProvider, useCheckoutSticky } from '@/context/CheckoutStickyContext';
 import { PujaBookingProvider, usePujaBooking } from '@/context/PujaBookingContext';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { scrollToPageTopAfterNav } from '@/lib/scrollToPageTop';
 import { formatInr } from '@/lib/formatInr';
-import AstrologerEnrolHeaderActions, { AstrologerEnrolMobileAction } from '@/components/AstrologerEnrolHeaderActions';
-
 function SiteShellInner({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const activeTab = pathnameToTab(pathname);
+  const isEnrolPage = isAstrologerEnrolPath(pathname);
   const navLogoTheme = getNavLogoThemeFromPath(pathname);
-  const isEnrolPage = isAstrologersJoinPath(pathname);
-  const isHeroOverlayPage = isHeroOverlayPath(pathname) && !isAstrologerDetailPath(pathname);
+  const isHeroOverlayPage =
+    isHeroOverlayPath(pathname) && !isAstrologerDetailPath(pathname) && !isEnrolPage;
   const { cartCount, cartItems, subtotal, incrementQty, decrementQty, removeFromCart } = useCart();
   const { snapshot: checkoutSticky } = useCheckoutSticky();
   const { selectedPuja, closePujaModal } = usePujaBooking();
@@ -57,8 +62,8 @@ function SiteShellInner({ children }: { children: ReactNode }) {
       activeTab !== 'login' &&
       activeTab !== 'signup' &&
       'nav-header--inner',
-    isEnrolPage && 'nav-header--enrol',
     isScrolled && 'scrolled',
+    isEnrolPage && 'nav-header--enrol',
   ]
     .filter(Boolean)
     .join(' ');
@@ -77,6 +82,7 @@ function SiteShellInner({ children }: { children: ReactNode }) {
   useEffect(() => {
     setIsScrolled(false);
     setCartOpen(false);
+    scrollToPageTopAfterNav();
   }, [pathname]);
 
   const showFloatingCartBar =
@@ -189,15 +195,11 @@ function SiteShellInner({ children }: { children: ReactNode }) {
       <SiteHeader
         headerClassName={navHeaderClass}
         logoTheme={navLogoTheme}
-        logoCompact={isScrolled && !isHeroOverlayPage && activeTab !== 'home'}
+        logoCompact={isScrolled && !isHeroOverlayPage && activeTab !== 'home' && !isEnrolPage}
         logoPriority={activeTab === 'home' || isHeroOverlayPage}
         cartCount={cartCount}
         cartOpen={cartOpen}
         onCartClick={() => setCartOpen(true)}
-        trailingContent={isEnrolPage ? <AstrologerEnrolHeaderActions /> : undefined}
-        mobileExtraActions={
-          isEnrolPage ? ({ closeMenu }) => <AstrologerEnrolMobileAction onActivate={closeMenu} /> : undefined
-        }
       />
 
       <main
@@ -219,16 +221,16 @@ function SiteShellInner({ children }: { children: ReactNode }) {
         </div>
       </main>
 
-      <footer className="mega-footer">
+      {!isEnrolPage ? <footer className="mega-footer">
         <div className="footer-inner">
           <div className="footer-top-row">
             <Link href={ROUTES.home} className="footer-top-logo">
               <img
-                src={imageSrc(logoHeaderLockup)}
+                src={FOOTER_LOGO_SRC}
                 alt={`Astronext.ai — ${SITE_HEADING}`}
                 className="footer-top-logo__img"
-                width={280}
-                height={72}
+                width={352}
+                height={299}
                 loading="lazy"
                 decoding="async"
               />
@@ -310,7 +312,7 @@ function SiteShellInner({ children }: { children: ReactNode }) {
             <p>© 2026 astronext.ai</p>
           </div>
         </div>
-      </footer>
+      </footer> : null}
 
       <button
         type="button"

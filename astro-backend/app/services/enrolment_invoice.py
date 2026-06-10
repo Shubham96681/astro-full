@@ -37,6 +37,7 @@ def generate_invoice_pdf(enrolment: dict) -> bytes:
         (f"Plan: {enrolment.get('plan', '')}", 11),
         (f"Practises as: {enrolment.get('role', '')}", 11),
         (f"Experience: {enrolment.get('experience') or '—'}", 11),
+        (f"Referred by: {enrolment.get('referred_by') or '—'}", 11),
         ("", 10),
         (f"Amount paid: Rs {enrolment.get('amount_inr', 0):,.0f}", 13),
         ("", 10),

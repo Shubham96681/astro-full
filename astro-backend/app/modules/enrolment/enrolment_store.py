@@ -13,7 +13,7 @@ _INVOICES_DIR = _DATA_DIR / "invoices"
 
 _CSV_HEADERS = [
     "txnid", "name", "phone", "email", "role", "experience", "city",
-    "plan", "amount_inr", "status", "mihpayid", "paid_at",
+    "plan", "referred_by", "amount_inr", "status", "mihpayid", "paid_at",
 ]
 
 _lock = threading.Lock()

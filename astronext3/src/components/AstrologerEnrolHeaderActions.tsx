@@ -7,7 +7,7 @@ export default function AstrologerEnrolHeaderActions() {
     <div className="astro-enrol-header__actions">
       <span className="astro-enrol-header__pill">
         <span className="astro-enrol-header__dot" aria-hidden="true" />
-        Launch offer · June only
+        Launch offer
       </span>
       <button
         type="button"
@@ -15,7 +15,7 @@ export default function AstrologerEnrolHeaderActions() {
         onClick={() => dispatchEnrolOpen()}
         suppressHydrationWarning
       >
-        Enrol now
+        Enroll now
       </button>
     </div>
   );
@@ -32,7 +32,7 @@ export function AstrologerEnrolMobileAction({ onActivate }: { onActivate?: () =>
       }}
       suppressHydrationWarning
     >
-      Enrol now — Founding Astrologer
+      Enroll now — Founding Astrologer
     </button>
   );
 }

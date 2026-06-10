@@ -722,7 +722,7 @@
   .astro-detail-cta-bar {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     gap: 1rem;
     padding: 1.15rem 1.25rem;
     border-radius: 1.25rem;
@@ -730,8 +730,24 @@
   }
 
   .astro-detail-cta-bar__price-block,
+  .astro-detail-cta-bar__lang,
+  .astro-detail-cta-bar__book {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  .astro-detail-cta-bar__price-block,
   .astro-detail-cta-bar__lang {
     text-align: center;
+  }
+
+  .astro-detail-cta-bar__book {
+    align-items: stretch;
+  }
+
+  .astro-detail-duration {
+    margin-inline: auto;
   }
 
   .astro-detail-cta-bar__lang-list {
@@ -767,8 +783,9 @@
   }
 
   .footer-top-logo__img {
-    width: min(15rem, 82vw);
-    transform: scale(1.02);
+    height: min(var(--footer-logo-h, 6.5rem), 24vw);
+    width: auto;
+    max-width: min(var(--footer-logo-w, 20rem), 88vw);
   }
 
   .footer-legal-inline {

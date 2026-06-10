@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { ArrowRight, Loader2, Phone, Star, X } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import {
@@ -11,8 +11,15 @@ import {
 } from '@/lib/consultationPayments';
 import { bioToParagraphs } from '@/content/astrologerFullBios';
 import {
+  CONSULTATION_DURATIONS,
+  effectivePricePerMinute,
+  formatListingSessionPrice,
+  formatSessionPriceInr,
+  sessionPriceForDuration,
+  type ConsultationDuration,
+} from '@/content/astrologerPricing';
+import {
   formatConsultCount,
-  formatPerMinutePrice,
   languageCount,
   languagesList,
   type Astrologer,
@@ -21,6 +28,7 @@ import Link from 'next/link';
 import { astrologerDetailPath } from '@/routes/paths';
 import JgProductImage from './JgProductImage';
 import AstrologerCardShareButton from './AstrologerCardShareButton';
+import { scrollToPageTopAfterNav } from '@/lib/scrollToPageTop';
 
 type Props = {
   astrologer: Astrologer;
@@ -31,10 +39,18 @@ type Props = {
   onChat: (astro: Astrologer) => void;
 };
 
-function AlsoLikeCard({ astro }: { astro: Astrologer }) {
+function AlsoLikeCard({ astro, onSelect }: { astro: Astrologer; onSelect: (a: Astrologer) => void }) {
+  const href = astrologerDetailPath(astro);
   return (
     <article className="astro-profile-card">
-      <Link href={astrologerDetailPath(astro)} className="astro-profile-card__surface">
+      <a
+        href={href}
+        className="astro-profile-card__surface"
+        onClick={(e) => {
+          e.preventDefault();
+          onSelect(astro);
+        }}
+      >
         <div className="astro-profile-card__media">
           <JgProductImage
             src={astro.portrait}
@@ -45,14 +61,12 @@ function AlsoLikeCard({ astro }: { astro: Astrologer }) {
         </div>
         <div className="astro-profile-card__body">
           <h3 className="astro-profile-card__name">{astro.name}</h3>
-          <span className="astro-profile-card__price">{formatPerMinutePrice(astro.pricePerMinute)}</span>
+          <span className="astro-profile-card__price">{formatListingSessionPrice(astro)}</span>
         </div>
-      </Link>
+      </a>
     </article>
   );
 }
-
-const DURATION_OPTIONS = [30, 45, 60] as const;
 
 export default function AstrologerDetail({
   astrologer,
@@ -72,12 +86,20 @@ export default function AstrologerDetail({
   // Booking state
   const [showModal, setShowModal] = useState(false);
   const [phone, setPhone] = useState('');
-  const [duration, setDuration] = useState<30 | 45 | 60>(30);
+  const [duration, setDuration] = useState<ConsultationDuration>(15);
+  const pricePerMinute = effectivePricePerMinute(astrologer);
   const [booking, setBooking] = useState(false);
   const [bookingError, setBookingError] = useState('');
 
+  useLayoutEffect(() => {
+    setDuration(15);
+    setShowModal(false);
+    setBookingError('');
+    scrollToPageTopAfterNav();
+  }, [astrologer.id, astrologer.slug]);
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    scrollToPageTopAfterNav();
     document.body.classList.add('astro-detail-active');
 
     // Detail content mounts after API load; reveal observer may have already run.
@@ -94,7 +116,7 @@ export default function AstrologerDetail({
       astrologer_id: String(astrologer.id),
       astrologer_name: astrologer.name,
       astrologer_slug: astrologer.slug,
-      price_per_minute: astrologer.pricePerMinute,
+      price_per_minute: pricePerMinute,
       duration_minutes: duration,
       user_id: userId,
       phone: userPhone,
@@ -151,7 +173,7 @@ export default function AstrologerDetail({
   };
 
   return (
-    <div className="astro-detail-page">
+    <div className="astro-detail-page" id="astro-detail-top">
       <div className="site-shell astro-detail-page__inner">
         <nav className="astro-detail-breadcrumb" aria-label="Breadcrumb" data-reveal="fade-up" data-reveal-immediate>
           <button type="button" className="astro-detail-breadcrumb__link" onClick={onHome ?? onBack}>
@@ -218,8 +240,10 @@ export default function AstrologerDetail({
 
         <div className="astro-detail-cta-bar">
           <div className="astro-detail-cta-bar__price-block">
-            <p className="astro-detail-cta-bar__price">{formatPerMinutePrice(astrologer.pricePerMinute)}</p>
-            <p className="astro-detail-cta-bar__sub">PER MINUTE · PAY-AS-YOU-GO</p>
+            <p className="astro-detail-cta-bar__price">
+              {formatSessionPriceInr(sessionPriceForDuration(astrologer, 15))}
+            </p>
+            <p className="astro-detail-cta-bar__sub">FOR 15 MIN · FIXED SESSION RATES</p>
           </div>
           <div className="astro-detail-cta-bar__lang">
             <span className="astro-detail-cta-bar__lang-label">SPEAKS</span>
@@ -227,14 +251,14 @@ export default function AstrologerDetail({
           </div>
           <div className="astro-detail-cta-bar__book">
             <div className="astro-detail-duration">
-              {DURATION_OPTIONS.map((d) => (
+              {CONSULTATION_DURATIONS.map((d) => (
                 <button
                   key={d}
                   type="button"
                   className={`astro-detail-duration__opt${duration === d ? ' is-active' : ''}`}
                   onClick={() => setDuration(d)}
                 >
-                  {d} min · ₹{(astrologer.pricePerMinute * d).toFixed(0)}
+                  {d} min · {formatSessionPriceInr(sessionPriceForDuration(astrologer, d))}
                 </button>
               ))}
             </div>
@@ -287,7 +311,7 @@ export default function AstrologerDetail({
                 <button type="submit" className="booking-modal__cta" disabled={booking}>
                   {booking
                     ? <Loader2 size={18} className="spin" />
-                    : `Pay ₹${(astrologer.pricePerMinute * duration).toFixed(0)} · ${duration} min`}
+                    : `Pay ${formatSessionPriceInr(sessionPriceForDuration(astrologer, duration))} · ${duration} min`}
                 </button>
               </form>
             </div>
@@ -349,7 +373,7 @@ export default function AstrologerDetail({
             data-reveal-stagger
           >
             {related.map((a) => (
-              <AlsoLikeCard key={a.id} astro={a} />
+              <AlsoLikeCard key={a.id} astro={a} onSelect={onSelect} />
             ))}
           </div>
         </section>

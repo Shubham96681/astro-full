@@ -1,5 +1,5 @@
 """Pydantic DTOs for the Astrologer module."""
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -27,6 +27,10 @@ class CreateAstrologerRequest(BaseModel):
     total_reviews: int = Field(default=0, ge=0)
     consultation_count: int = Field(default=0, ge=0)
     price_per_minute: float = Field(..., ge=0)
+    session_prices: Optional[Dict[str, float]] = Field(
+        None,
+        description='Fixed INR prices keyed by duration minutes, e.g. {"15": 550, "30": 1100}',
+    )
     consultation_price: Optional[float] = Field(None, ge=0)
     currency: str = Field(default="INR", max_length=10)
     consultation_duration_min: Optional[int] = Field(None, ge=0, le=600)
@@ -63,6 +67,10 @@ class UpdateAstrologerRequest(BaseModel):
     total_reviews: Optional[int] = Field(None, ge=0)
     consultation_count: Optional[int] = Field(None, ge=0)
     price_per_minute: Optional[float] = Field(None, ge=0)
+    session_prices: Optional[Dict[str, float]] = Field(
+        None,
+        description='Fixed INR prices keyed by duration minutes, e.g. {"15": 550, "30": 1100}',
+    )
     consultation_price: Optional[float] = Field(None, ge=0)
     currency: Optional[str] = Field(None, max_length=10)
     consultation_duration_min: Optional[int] = Field(None, ge=0, le=600)
@@ -101,6 +109,7 @@ class AstrologerResponse(BaseModel):
     total_reviews: int = 0
     consultation_count: int = 0
     price_per_minute: float
+    session_prices: Dict[str, float] = Field(default_factory=dict)
     consultation_price: Optional[float] = None
     currency: str = "INR"
     consultation_duration_min: Optional[int] = None

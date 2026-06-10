@@ -28,6 +28,7 @@ const NAV: Record<DashboardRole, { href: string; label: string; icon: typeof Lay
     { href: '/dashboard/admin', label: 'Overview', icon: LayoutDashboard },
     { href: '/dashboard/admin#consultations', label: 'Consultations', icon: Calendar },
     { href: '/dashboard/admin#astrologers', label: 'Astrologers', icon: Users },
+    { href: '/dashboard/admin#pricing', label: 'Pricing', icon: Star },
   ],
   astrologer: [
     { href: '/dashboard/astrologer', label: 'Overview', icon: LayoutDashboard },

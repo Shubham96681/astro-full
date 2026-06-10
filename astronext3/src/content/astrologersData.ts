@@ -3,6 +3,8 @@ export type AstroSpeciality = {
   description: string;
 };
 
+export type SessionPrices = Partial<Record<15 | 30 | 45 | 60, number>>;
+
 import { slugifyAstrologerName } from '@/lib/astrologerSlug';
 
 export type Astrologer = {
@@ -20,6 +22,8 @@ export type Astrologer = {
   consultations: number;
   exp: number;
   pricePerMinute: number;
+  /** Fixed session prices from API (OpenSearch) — keys 15, 30, 45, 60 minutes. */
+  sessionPrices?: SessionPrices;
   online: boolean;
   languages: string;
   specialities: readonly AstroSpeciality[];

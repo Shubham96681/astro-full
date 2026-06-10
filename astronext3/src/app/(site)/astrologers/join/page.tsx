@@ -7,12 +7,12 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import { ROUTES } from '@/routes/paths';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Join AstroNext — Founding Astrologer Enrolment',
+  title: 'Join AstroNext — Founding Astrologer Enrollment',
   description:
     'Become a Founding Astrologer on AstroNext. Your own branded webpage, payment gateway, custom Kundli reports, WhatsApp leads, and full operational support.',
   path: ROUTES.astrologersJoin,
   keywords: [
-    'astrologer enrolment',
+    'astrologer enrollment',
     'join astronext',
     'founding astrologer',
     'astrologer platform india',

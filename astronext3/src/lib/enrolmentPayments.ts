@@ -9,6 +9,7 @@ export type EnrolmentInitPayload = {
   experience: string;
   city: string;
   plan: string;
+  referred_by?: string;
 };
 
 export type EnrolmentInitResponse = {

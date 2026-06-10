@@ -110,6 +110,15 @@ ASTROLOGERS_MAPPING: dict = {
             "total_reviews": {"type": "integer"},
             "consultation_count": {"type": "integer"},
             "price_per_minute": {"type": "float"},
+            "session_prices": {
+                "type": "object",
+                "properties": {
+                    "15": {"type": "float"},
+                    "30": {"type": "float"},
+                    "45": {"type": "float"},
+                    "60": {"type": "float"},
+                },
+            },
             # --- Full-text bio ---
             "bio": {"type": "text", "analyzer": "standard"},
             # --- Product page hero ---

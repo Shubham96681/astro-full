@@ -6,11 +6,15 @@ export const ASTROLOGER_ENROLMENT_BODY = `
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">Are you an Astrologer · Numerologist · Tarot Reader?</span>
-      <h1>Stop building <span class="em">someone else's</span> business. Be your <span class="gold">own brand.</span></h1>
+      <h1 class="enrol-hero-title">
+        <span class="enrol-hero-line">Join India's #1</span>
+        <span class="enrol-hero-line">Astrology Discovery</span>
+        <span class="enrol-hero-line">Platform</span>
+      </h1>
       <p class="lead">Clients remember the platform — not you. Join the fastest-growing astrology discovery platform in India, where <b>40+ astrologers</b> have already joined. Claim the June launch offer and become one of the first <b>100 Founding Astrologers</b> to unlock exclusive rewards.</p>
       <div class="hero-cta">
-        <button class="btn btn-cta btn-lg" data-enrol="">Enrol as a founding member</button>
-        <a class="btn btn-ghost btn-lg" href="#pricing">See pricing</a>
+        <button type="button" class="btn btn-cta btn-lg" data-enrol="">Enroll as an astrologer</button>
+        <button type="button" class="btn btn-ghost btn-lg" data-scroll-pricing="">See pricing</button>
       </div>
       <div class="hero-note" style="margin-top:22px">
         <span class="avatars"><span></span><span></span><span></span><span></span></span>
@@ -18,6 +22,10 @@ export const ASTROLOGER_ENROLMENT_BODY = `
       </div>
     </div>
     <div class="hero-visual">
+      <div class="hero-promo">
+        <span class="nav-pill"><span class="dot"></span>Launch offer</span>
+        <button type="button" class="btn btn-cta btn-sm" data-enrol="">Enroll now</button>
+      </div>
       <img
         class="hero-portrait"
         src="/astrologer-enrolment/enrol-hero-astrologer.png"
@@ -46,7 +54,7 @@ export const ASTROLOGER_ENROLMENT_BODY = `
     <div>
       <span class="eyebrow">Real experts · Real consultations</span>
       <h2>People trust real experts — not anonymous profiles.</h2>
-      <p>Real clients are ready to pay you well for genuine, unhurried consultations. AstroNext is your operational partner — we create your digital identity so you can focus purely on consulting. Earn better, and earn smarter.</p>
+      <p>Real clients are ready to pay you well for genuine, unhurried consultations. AstroNext is your operational partner — we create your digital identity so you can focus purely on consulting. Earn better and earn smarter.</p>
       <div class="earn-compare">
         <div class="earn-box bad">
           <div class="k">Marketplace rate</div>
@@ -56,7 +64,7 @@ export const ASTROLOGER_ENROLMENT_BODY = `
         <div class="earn-box good">
           <div class="k">Your AstroNext rate</div>
           <div class="v">₹1,000<span style="font-size:var(--fs-16)"> / 30 min</span></div>
-          <div class="vsub">Premium, on your terms</div>
+          <div class="vsub">Your Custom Charges, not per min.</div>
         </div>
       </div>
     </div>
@@ -78,7 +86,7 @@ export const ASTROLOGER_ENROLMENT_BODY = `
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Everything in one platform</span>
-      <h2>Your complete practice, fully operated for you</h2>
+      <h2>AstroNext is your operational partner that creates your own digital identity</h2>
       <p>Just focus on consultation — AstroNext handles every operational activity behind your brand.</p>
     </div>
     <div class="cards3">
@@ -134,28 +142,6 @@ export const ASTROLOGER_ENROLMENT_BODY = `
   </div>
 </section>
 
-<!-- ===================== KUNDLI ===================== -->
-<section class="sec kundli">
-  <div class="wrap kundli-grid">
-    <div>
-      <span class="eyebrow">Branded deliverables</span>
-      <h2>Generate custom Kundli reports — under your name.</h2>
-      <ul>
-        <li><span class="tk">✦</span>Your photo, full name and branding on every report</li>
-        <li><span class="tk">✦</span>Your address and phone number for a lasting impression</li>
-        <li><span class="tk">✦</span>Beautifully designed, ready to share with every client</li>
-        <li><span class="tk">✦</span>Builds trust and keeps clients coming back to you</li>
-      </ul>
-      <button class="btn btn-gold btn-lg" data-enrol="" style="margin-top:28px">Get my branded reports</button>
-    </div>
-    <div class="ph">
-      <span class="chip">image placeholder</span>
-      <span class="mono">branded-kundli-report.png</span>
-      <span class="mono" style="color:var(--ink-300)">your photo · name · address · phone</span>
-    </div>
-  </div>
-</section>
-
 <!-- ===================== WHY ===================== -->
 <section class="sec why">
   <div class="wrap">
@@ -202,15 +188,15 @@ export const ASTROLOGER_ENROLMENT_BODY = `
 <section class="sec pricing" id="pricing">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Founding-astrologer pricing · first 100 members</span>
-      <h2>One transparent annual plan. No per-minute games.</h2>
-      <p>Lock in the launch offer for June and keep founding-member rates as you grow.</p>
+      <span class="eyebrow">Launch offer</span>
+      <h2>Pricing for our first 100 members</h2>
+      <p>One transparent annual plan. No per-minute games.</p>
     </div>
     <div class="price-grid">
       <!-- Silver -->
       <div class="pcard">
         <div class="tier">Silver</div>
-        <span class="off">60% OFF launch</span>
+        <span class="off">60% OFF</span>
         <div class="priceline">
           <span class="now">₹3,999</span>
           <span class="was">₹10,000</span>
@@ -218,56 +204,60 @@ export const ASTROLOGER_ENROLMENT_BODY = `
         <div class="per">per year · billed annually</div>
         <ul>
           <li><span class="tk">✦</span><b>Your own webpage</b> — lifetime free</li>
-          <li><span class="tk">✦</span>Payment gateway &amp; phone number</li>
+          <li><span class="tk">✦</span>Payment gateway</li>
           <li><span class="tk">✦</span><b>50</b> custom Kundli reports / year</li>
           <li><span class="tk">✦</span>WhatsApp direct chat leads</li>
-          <li><span class="tk">✦</span>SEO / AEO / GEO + Meta Ads</li>
-          <li><span class="tk">✦</span>Call &amp; lead management</li>
-          <li><span class="tk">✦</span><b>4 posts &amp; 1 reel</b> / year</li>
+          <li><span class="tk">✦</span>SEO / AEO / GEO</li>
+          <li><span class="tk">✦</span>Access to discounted exclusive branded products</li>
         </ul>
-        <button class="btn btn-ghost" data-enrol="" data-plan="Silver">Choose Silver</button>
+        <button type="button" class="btn btn-ghost" data-enrol="" data-plan="Silver">Choose Silver</button>
       </div>
       <!-- Gold -->
       <div class="pcard pop">
         <div class="ribbon">★ Most Popular</div>
         <div class="tier">Gold</div>
-        <span class="off">67% OFF launch</span>
+        <span class="off">67% OFF</span>
         <div class="priceline">
           <span class="now">₹4,999</span>
           <span class="was">₹15,000</span>
         </div>
         <div class="per">per year · billed annually</div>
         <ul>
-          <li><span class="tk">✦</span><b>Everything in Silver</b>, plus:</li>
+          <li><span class="tk">✦</span><b>Your own webpage</b> — lifetime free</li>
+          <li><span class="tk">✦</span>Payment gateway</li>
           <li><span class="tk">✦</span><b>100</b> custom Kundli reports / year</li>
-          <li><span class="tk">✦</span>Live chat for instant response</li>
-          <li><span class="tk">✦</span><b>12 posts &amp; 6 reels</b> / year</li>
-          <li><span class="tk">✦</span>Content creation &amp; reels engine</li>
-          <li><span class="tk">✦</span>Discounted exclusive branded products</li>
-          <li><span class="tk">✦</span>Priority onboarding support</li>
+          <li><span class="tk">✦</span>WhatsApp direct chat leads</li>
+          <li><span class="tk">✦</span>SEO / AEO / GEO</li>
+          <li><span class="tk">✦</span>Call &amp; lead management</li>
+          <li><span class="tk">✦</span><b>4 posts &amp; 1 reel</b> / year</li>
+          <li><span class="tk">✦</span>Access to discounted exclusive branded products</li>
         </ul>
-        <button class="btn btn-gold" data-enrol="" data-plan="Gold">Choose Gold</button>
+        <button type="button" class="btn btn-gold" data-enrol="" data-plan="Gold">Choose Gold</button>
       </div>
       <!-- Diamond -->
       <div class="pcard">
         <div class="ribbon" style="background:var(--cosmos-700)">◆ Most Purchased</div>
         <div class="tier">Diamond</div>
-        <span class="off">80% OFF launch</span>
+        <span class="off">80% OFF</span>
         <div class="priceline">
           <span class="now">₹9,999</span>
           <span class="was">₹50,000</span>
         </div>
         <div class="per">per year · billed annually</div>
         <ul>
-          <li><span class="tk">✦</span><b>Everything in Gold</b>, plus:</li>
+          <li><span class="tk">✦</span><b>Your own webpage</b> — lifetime free</li>
+          <li><span class="tk">✦</span>Payment gateway</li>
+          <li><span class="tk">✦</span>Phone number</li>
           <li><span class="tk">✦</span><b>500</b> custom Kundli reports / year</li>
-          <li><span class="tk">✦</span>Full content &amp; reels production</li>
-          <li><span class="tk">✦</span>Dedicated account manager</li>
-          <li><span class="tk">✦</span>Maximum discovery placement</li>
-          <li><span class="tk">✦</span>Best discounts on branded products</li>
-          <li><span class="tk">✦</span>1-year annual backend support</li>
+          <li><span class="tk">✦</span>WhatsApp direct chat leads</li>
+          <li><span class="tk">✦</span><b>₹2,000</b> Meta Ads</li>
+          <li><span class="tk">✦</span>SEO / AEO / GEO</li>
+          <li><span class="tk">✦</span>Call &amp; lead management</li>
+          <li><span class="tk">✦</span>Live chat for instant response</li>
+          <li><span class="tk">✦</span><b>12 posts &amp; 6 reels</b> / year</li>
+          <li><span class="tk">✦</span>Access to discounted exclusive branded products</li>
         </ul>
-        <button class="btn btn-cta" data-enrol="" data-plan="Diamond">Choose Diamond</button>
+        <button type="button" class="btn btn-cta" data-enrol="" data-plan="Diamond">Choose Diamond</button>
       </div>
     </div>
   </div>
@@ -320,18 +310,19 @@ export const ASTROLOGER_ENROLMENT_BODY = `
       <span>Keep your clients.</span>
       <span>Keep your earnings.</span>
     </div>
-    <button class="btn btn-gold btn-lg" data-enrol="">Be amongst the first 100 →</button>
+    <button type="button" class="btn btn-gold btn-lg" data-enrol="">Be amongst the first 100 →</button>
   </div>
 </section>
 
 <!-- ===================== ENROL MODAL ===================== -->
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
+    <button type="button" class="close modal-close" id="closeModal" data-enrol-close="" aria-label="Close enrollment form"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
     <aside class="modal-aside">
       <div class="modal-aside__brand">
         <img
           class="logo"
-          src="/brand/astronext-full-logo.svg"
+          src="/brand/astronext-full-logo-enrol.svg"
           alt="Astronext.ai — The Next-Gen AI of Astrology"
           decoding="async"
         >
@@ -352,18 +343,22 @@ export const ASTROLOGER_ENROLMENT_BODY = `
     </aside>
 
     <div class="modal-body">
-      <button class="close" id="closeModal" aria-label="Close">×</button>
-
       <!-- FORM -->
       <div id="formStage">
-        <span class="eyebrow">Founding-astrologer enrolment</span>
+        <span class="eyebrow">Founding-astrologer enrollment</span>
         <h2 id="modalTitle">Tell us about you</h2>
         <p class="sub">Takes under a minute. Our team reviews and reaches out within 24 hours.</p>
 
         <form id="enrolForm" novalidate="">
-          <div class="field">
-            <label for="fName">Full name <span class="req">*</span></label>
-            <input class="input" type="text" id="fName" name="name" placeholder="e.g. Pandit Ramesh Sharma" required="">
+          <div class="form-row">
+            <div class="field">
+              <label for="fFirstName">First name <span class="req">*</span></label>
+              <input class="input" type="text" id="fFirstName" name="firstName" placeholder="e.g. Ramesh" required="">
+            </div>
+            <div class="field">
+              <label for="fLastName">Last name <span class="req">*</span></label>
+              <input class="input" type="text" id="fLastName" name="lastName" placeholder="e.g. Sharma" required="">
+            </div>
           </div>
 
           <div class="form-row">
@@ -382,13 +377,13 @@ export const ASTROLOGER_ENROLMENT_BODY = `
           </div>
 
           <div class="field">
-            <label>I practise as <span class="req">*</span></label>
+            <p class="field-label">I practise as <span class="req">*</span> <span class="small">(select all that apply)</span></p>
             <div class="roleopts" id="roleOpts">
-              <label class="on" data-role="Astrologer">Astrologer</label>
-              <label data-role="Numerologist">Numerologist</label>
-              <label data-role="Tarot Reader">Tarot Reader</label>
-              <label data-role="Vastu Consultant">Vastu</label>
-              <label data-role="Other">Other</label>
+              <label class="on" data-role="Astrologer"><input type="checkbox" class="roleopt-check" name="role" value="Astrologer" checked>Astrologer</label>
+              <label data-role="Numerologist"><input type="checkbox" class="roleopt-check" name="role" value="Numerologist">Numerologist</label>
+              <label data-role="Tarot Reader"><input type="checkbox" class="roleopt-check" name="role" value="Tarot Reader">Tarot Reader</label>
+              <label data-role="Vastu Consultant"><input type="checkbox" class="roleopt-check" name="role" value="Vastu Consultant">Vastu</label>
+              <label data-role="Other"><input type="checkbox" class="roleopt-check" name="role" value="Other">Other</label>
             </div>
           </div>
 
@@ -413,11 +408,27 @@ export const ASTROLOGER_ENROLMENT_BODY = `
           <div class="field" id="planField">
             <label for="fPlan">Preferred plan</label>
             <select class="select" id="fPlan" name="plan">
-              <option value="Not sure yet">Not sure yet — guide me</option>
+              <option value="">Select a plan</option>
               <option>Silver — ₹3,999/yr</option>
               <option>Gold — ₹4,999/yr</option>
               <option>Diamond — ₹9,999/yr</option>
             </select>
+          </div>
+
+          <div class="field">
+            <label for="fReferredBy">Referred by</label>
+            <select class="select" id="fReferredBy" name="referredBy">
+              <option value="">Select</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Google">Google</option>
+              <option value="Any user">Any user</option>
+            </select>
+          </div>
+
+          <div class="field" id="referrerNameField" hidden>
+            <label for="fReferrerName">Who referred you?</label>
+            <input class="input" type="text" id="fReferrerName" name="referrerName" placeholder="e.g. astrologer name or phone">
           </div>
 
           <label class="consent">

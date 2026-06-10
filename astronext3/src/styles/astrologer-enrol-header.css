@@ -8,13 +8,254 @@
   min-height: 0;
 }
 
-
 .astro-enrol > header {
   display: none !important;
 }
 
-.nav-header--enrol {
-  z-index: 1100;
+/* Hero — match home page title (Playfair + navy) and pink-to-white wash */
+.astro-enrol .hero {
+  background-image: linear-gradient(
+    to right,
+    rgba(252, 210, 224, 0.34) 0%,
+    rgba(255, 248, 251, 0.55) 34%,
+    rgba(255, 255, 255, 0.96) 58%,
+    #ffffff 100%
+  ) !important;
+  background-color: var(--hero-bg-base, #fffafb);
+}
+
+.astro-enrol .hero h1,
+.astro-enrol .hero .enrol-hero-title {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif) !important;
+  font-size: clamp(2.35rem, 3.65vw, 3.75rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--hero-navy, #1a237e) !important;
+  -webkit-text-fill-color: var(--hero-navy, #1a237e) !important;
+  margin: 0;
+}
+
+.astro-enrol .hero .enrol-hero-line {
+  display: block;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .astro-enrol .hero .enrol-hero-line {
+    white-space: nowrap;
+  }
+}
+
+/* Hero — launch pill + Enrol now CTA (aligned with portrait column) */
+.astro-enrol .hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(0.75rem, 1.5vw, 1.15rem);
+}
+
+.astro-enrol .hero-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  width: min(100%, 22rem);
+  gap: 12px 14px;
+  margin: 0;
+}
+
+@media (min-width: 920px) {
+  .astro-enrol .hero-grid {
+    align-items: start;
+  }
+
+  .astro-enrol .hero-visual {
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: clamp(0.75rem, 1.5vw, 1.15rem);
+  }
+
+  .astro-enrol .hero-promo,
+  .astro-enrol .hero-portrait {
+    width: 100%;
+    max-width: 30rem;
+  }
+}
+
+.astro-enrol .hero-promo .nav-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+.astro-enrol .hero-promo .btn-sm {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+/* Hero CTAs — filled enroll + outlined pricing (reference design) */
+.astro-enrol .hero-cta .btn-cta {
+  background: var(--cta, #a82856);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 28px rgba(168, 40, 86, 0.28);
+}
+
+.astro-enrol .hero-cta .btn-cta:hover {
+  background: var(--cta-hover, #8f2048);
+  box-shadow: 0 12px 32px rgba(168, 40, 86, 0.34);
+}
+
+.astro-enrol .hero-cta .btn-ghost {
+  background: rgba(255, 252, 247, 0.96);
+  color: var(--ink-800, #1a1712);
+  border: 1px solid var(--gold-400, #c9a227);
+  box-shadow: 0 2px 10px rgba(26, 23, 18, 0.05);
+}
+
+.astro-enrol .hero-cta .btn-ghost:hover {
+  background: #fff;
+  border-color: var(--gold-500, #bfa060);
+  color: var(--ink-800, #1a1712);
+}
+
+.astro-enrol #pricing {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Portaled enrol dialog shell — above all site chrome (nav z-index 1000) */
+.enrol-modal-shell {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  pointer-events: none;
+  min-height: 0 !important;
+  height: auto !important;
+  background: transparent !important;
+  overflow: visible;
+}
+
+.enrol-modal-shell .overlay.open {
+  pointer-events: auto;
+}
+
+.enrol-modal-shell .modal,
+.astro-enrol .modal {
+  position: relative;
+}
+
+.enrol-modal-shell .modal .modal-close,
+.astro-enrol .modal .modal-close,
+.enrol-modal-shell .modal-body .close,
+.astro-enrol .modal-body .close {
+  position: absolute;
+  top: max(0.875rem, env(safe-area-inset-top, 0px));
+  right: max(0.875rem, env(safe-area-inset-right, 0px));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid rgba(34, 30, 22, 0.14);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink-600, #4a4438);
+  box-shadow:
+    0 1px 2px rgba(20, 17, 12, 0.06),
+    0 4px 16px rgba(20, 17, 12, 0.1);
+  font-size: 0;
+  line-height: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.12s ease;
+}
+
+.enrol-modal-shell .modal .modal-close svg,
+.astro-enrol .modal .modal-close svg {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+.enrol-modal-shell .modal .modal-close:hover,
+.astro-enrol .modal .modal-close:hover,
+.enrol-modal-shell .modal-body .close:hover,
+.astro-enrol .modal-body .close:hover {
+  background: var(--ink-50, #f5f2ec);
+  border-color: rgba(34, 30, 22, 0.22);
+  color: var(--ink-800, #1a1712);
+  box-shadow:
+    0 2px 4px rgba(20, 17, 12, 0.08),
+    0 6px 20px rgba(20, 17, 12, 0.12);
+}
+
+.enrol-modal-shell .modal .modal-close:active,
+.astro-enrol .modal .modal-close:active {
+  transform: scale(0.94);
+}
+
+.enrol-modal-shell .modal .modal-close:focus-visible,
+.astro-enrol .modal .modal-close:focus-visible {
+  outline: 2px solid var(--gold-400, #bfa060);
+  outline-offset: 2px;
+}
+
+/* Role multi-select — native checkboxes inside pill labels */
+.astro-enrol .field .field-label {
+  font-family: var(--font-ui, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: var(--fs-12, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-700, #221e16);
+  margin: 0;
+}
+
+.astro-enrol .field .field-label .req {
+  color: var(--magenta-500, #a82856);
+}
+
+.astro-enrol .roleopts label {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.astro-enrol .roleopts .roleopt-check {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.astro-enrol .roleopts label:has(.roleopt-check:checked),
+.astro-enrol .roleopts label.on {
+  background: var(--magenta-500, #a82856);
+  border-color: var(--magenta-500, #a82856);
+  color: #fff;
+}
+
+body.site-enrol-modal-open .nav-header,
+body.site-enrol-modal-open .wa-chat-widget--floating,
+body.site-enrol-modal-open .site-cart-drawer,
+body.site-enrol-modal-open .site-cart-backdrop {
+  z-index: 100 !important;
 }
 
 .astro-enrol-header__actions {

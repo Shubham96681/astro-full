@@ -1,14 +1,25 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
+
+import { scrollToPageTopAfterNav } from '@/lib/scrollToPageTop';
 
 /** Scroll to top on route change. */
 export default function ScrollToTop() {
   const pathname = usePathname();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    const blockRestoredScroll = () => scrollToPageTopAfterNav();
+    window.addEventListener('popstate', blockRestoredScroll);
+    return () => window.removeEventListener('popstate', blockRestoredScroll);
+  }, []);
+
+  useLayoutEffect(() => {
+    scrollToPageTopAfterNav();
   }, [pathname]);
 
   return null;

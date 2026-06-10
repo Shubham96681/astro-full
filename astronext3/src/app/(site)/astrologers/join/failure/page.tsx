@@ -17,7 +17,7 @@ function EnrolmentFailure() {
         <XCircle size={56} color="#dc2626" style={{ margin: '0 auto 1.25rem' }} />
         <h1 className="cart-page__title">Payment Not Completed</h1>
         <p className="cart-page__subtitle">
-          Your founding astrologer payment was not completed. You can try again from the enrolment page.
+          Your founding astrologer payment was not completed. You can try again from the enrollment page.
         </p>
         {txnid && (
           <p className="cart-page__subtitle" style={{ fontSize: '0.8rem', color: '#888' }}>

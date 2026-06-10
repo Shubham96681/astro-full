@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import AstrologersPage from '@/components/AstrologersPage';
 import { fetchAstrologerListSlugs, fetchAstrologerMeta } from '@/lib/server/astrologerMeta';
 import { buildPageMetadata } from '@/lib/seo/metadata';
+import { readableAstrologerSlugTitle } from '@/lib/astrologerParamMatch';
 import { astrologerDetailPath, isReservedTopLevelSegment, ROUTES } from '@/routes/paths';
 
 type PageProps = {
@@ -19,11 +20,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { astrologerId } = await params;
   const astro = await fetchAstrologerMeta(astrologerId);
   if (!astro) {
+    const label = readableAstrologerSlugTitle(astrologerId);
     return buildPageMetadata({
-      title: 'Astrologer Not Found',
-      description: 'This astrologer profile could not be found on AstroNext.',
-      path: ROUTES.astrologers,
-      noIndex: true,
+      title: `${label} — Online Astrologer`,
+      description: `Book a Vedic astrology consultation with ${label} on AstroNext.ai.`,
+      path: `/${astrologerId}`,
     });
   }
 
