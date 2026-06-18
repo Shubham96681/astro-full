@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
 
-import { getBackendApiBase } from '@/lib/backendUrl';
+import { getPaymentsBackendBase } from '@/lib/backendUrl';
 
 type RouteContext = { params: Promise<{ txnid: string }> };
 
 export async function GET(_request: Request, context: RouteContext) {
   try {
     const { txnid } = await context.params;
-    const res = await fetch(`${getBackendApiBase()}/api/v1/payments/orders/${encodeURIComponent(txnid)}`, {
+    const res = await fetch(`${getPaymentsBackendBase()}/api/v1/payments/orders/${encodeURIComponent(txnid)}`, {
       headers: { Accept: 'application/json' },
     });
     const data = await res.json();

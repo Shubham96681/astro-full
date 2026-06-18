@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 
 import LegalPage from '@/components/seo/LegalPage';
-import { REFUND_LAST_UPDATED, REFUND_SECTIONS, REFUND_TITLE } from '@/content/legalCopy';
+import {
+  REFUND_LAST_UPDATED,
+  REFUND_PDF,
+  REFUND_TITLE,
+} from '@/content/legalCopy';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -11,5 +15,11 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function Page() {
-  return <LegalPage title={REFUND_TITLE} lastUpdated={REFUND_LAST_UPDATED} sections={REFUND_SECTIONS} />;
+  return (
+    <LegalPage
+      title={REFUND_TITLE}
+      lastUpdated={REFUND_LAST_UPDATED}
+      pdfUrl={REFUND_PDF}
+    />
+  );
 }

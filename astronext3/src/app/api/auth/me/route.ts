@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { getBackendApiBase } from '@/lib/backendUrl';
+import { normalizePhone10 } from '@/lib/phone';
 import { userIdFromPayload, verifyAccessToken } from '@/lib/server/jwtAuth';
 
 export async function GET(request: Request) {
@@ -29,7 +30,7 @@ export async function GET(request: Request) {
 
   const phone10 =
     typeof payload.mobile === 'string'
-      ? payload.mobile.replace(/\D/g, '').slice(-10)
+      ? normalizePhone10(payload.mobile) ?? undefined
       : userId.startsWith('phone_')
         ? userId.slice(6)
         : undefined;

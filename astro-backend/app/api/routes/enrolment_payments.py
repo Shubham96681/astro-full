@@ -12,6 +12,8 @@ from app.modules.enrolment import enrolment_store
 from app.modules.enrolment.enrolment_schemas import (
     EnrolmentInitRequest,
     EnrolmentInitResponse,
+    EnrolmentPlansResponse,
+    EnrolmentPlanResponse,
     EnrolmentStatusResponse,
 )
 from app.modules.billing.billing_schemas import PayuFormField
@@ -38,6 +40,13 @@ def _invoice_public_url(txnid: str) -> str:
     return f"{settings.BACKEND_BASE_URL}/api/v1/payments/enrolment/invoice/{urllib.parse.quote(txnid)}"
 
 
+@router.get("/plans", response_model=EnrolmentPlansResponse)
+async def list_enrolment_plans():
+    return EnrolmentPlansResponse(
+        plans=[EnrolmentPlanResponse(**plan) for plan in enrolment_store.list_enrolment_plans()]
+    )
+
+
 @router.post("/init", response_model=EnrolmentInitResponse)
 async def init_enrolment_payment(body: EnrolmentInitRequest):
     _ensure_payu()
@@ -55,6 +64,8 @@ async def init_enrolment_payment(body: EnrolmentInitRequest):
         raise HTTPException(400, "Enter your full name")
 
     txnid = _make_txnid()
+    base_inr = enrolment_store.plan_base_amount_inr(body.plan)
+    gst_inr = enrolment_store.plan_gst_inr(body.plan)
     amount_inr = enrolment_store.plan_amount_inr(body.plan)
     amount = f"{amount_inr:.2f}"
     firstname = name.split()[0][:60]
@@ -70,6 +81,8 @@ async def init_enrolment_payment(body: EnrolmentInitRequest):
         "city": body.city.strip(),
         "plan": body.plan.strip(),
         "referred_by": body.referred_by.strip(),
+        "base_amount_inr": base_inr,
+        "gst_inr": gst_inr,
         "amount_inr": amount_inr,
         "status": "pending",
         "mihpayid": None,

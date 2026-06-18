@@ -4,14 +4,20 @@ Ports the axios calls from AstroNextAPI `report.controller.js`. URL, Basic-auth
 header and payload contract are preserved verbatim to keep behavior identical to
 the Node source of truth.
 
-NOTE: the Authorization credential is hardcoded exactly as in the Node source.
-This is pre-existing tech-debt (a secret in source); preserved for parity.
-Recommended follow-up: move to an environment variable.
+Set ASTROLOGY_API_AUTH in .env (full "Basic …" value).
 """
 import httpx
 
+from app.core.config import settings
+
 BASE_URL = "https://pdf.astrologyapi.com/v1"
-AUTH_HEADER = "Basic NjM0NDYyOjEwZDE3MWI3OGIxMjQ5MjIwNDlhMzY3MjU3MjBmOTU1NmI4NDlkYjY="
+
+
+def _auth_header() -> str:
+    auth = (settings.ASTROLOGY_API_AUTH or "").strip()
+    if not auth:
+        raise RuntimeError("ASTROLOGY_API_AUTH is not configured")
+    return auth if auth.lower().startswith("basic ") else f"Basic {auth}"
 
 # Node's axios has no explicit timeout (infinite). We use a generous finite
 # timeout to avoid hung requests while still allowing slow PDF generation.

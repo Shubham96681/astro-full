@@ -61,6 +61,7 @@ export const RESERVED_TOP_LEVEL_SEGMENTS = new Set([
   'privacy',
   'terms',
   'refund',
+  'legal',
   'favicon.ico',
   'robots.txt',
   'sitemap.xml',
@@ -100,6 +101,11 @@ export function isDivineStoreProductPath(pathname: string): boolean {
 export function isAstrologerEnrolPath(pathname: string): boolean {
   const path = normalizePath(pathname);
   return path === ROUTES.astrologersJoin || path.startsWith(`${ROUTES.astrologersJoin}/`);
+}
+
+/** Main join landing only — not success/failure sub-routes */
+export function isAstrologersJoinMainPage(pathname: string): boolean {
+  return normalizePath(pathname) === ROUTES.astrologersJoin;
 }
 
 /** @deprecated Use isAstrologerEnrolPath */

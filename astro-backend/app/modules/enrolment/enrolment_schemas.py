@@ -3,6 +3,20 @@ from pydantic import BaseModel, Field
 from app.modules.billing.billing_schemas import PayuFormField
 
 
+class EnrolmentPlanResponse(BaseModel):
+    key: str
+    label: str
+    base_amount_inr: float
+    gst_rate: float
+    gst_amount_inr: float
+    total_amount_inr: float
+    select_label: str
+
+
+class EnrolmentPlansResponse(BaseModel):
+    plans: list[EnrolmentPlanResponse]
+
+
 class EnrolmentInitRequest(BaseModel):
     name: str
     phone: str

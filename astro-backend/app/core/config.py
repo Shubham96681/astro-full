@@ -8,6 +8,14 @@ _BACKEND_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(_BACKEND_ROOT / ".env")
 
 class Settings(BaseSettings):
+    APP_ENV: str = os.getenv("APP_ENV", "development")
+    ADMIN_API_KEY: str = os.getenv("ADMIN_API_KEY", "")
+    LEGACY_USER_API_ENABLED: str = os.getenv("LEGACY_USER_API_ENABLED", "")
+    ENABLE_CHAT_SUBSCRIPTION_GRANT: bool = (
+        os.getenv("ENABLE_CHAT_SUBSCRIPTION_GRANT", "false").lower() == "true"
+    )
+    ASTROLOGY_API_AUTH: str = os.getenv("ASTROLOGY_API_AUTH", "")
+
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY")
     AWS_ACCESS_KEY_ID: str = os.getenv("AWS_ACCESS_KEY_ID")
     AWS_SECRET_ACCESS_KEY: str = os.getenv("AWS_SECRET_ACCESS_KEY")
@@ -57,8 +65,6 @@ class Settings(BaseSettings):
     PAYU_RSA_PRIVATE_KEY: str = os.getenv("PAYU_RSA_PRIVATE_KEY", "")
     FRONTEND_BASE_URL: str = os.getenv("FRONTEND_BASE_URL", "http://localhost:3000")
     BACKEND_BASE_URL: str = os.getenv("BACKEND_BASE_URL", "http://localhost:8000")
-    ASTROLOGER_PROFILE_FORM_URL: str = os.getenv("ASTROLOGER_PROFILE_FORM_URL", "")
-
     # Shopify Admin API (order sync after PayU payment)
     SHOPIFY_MYSHOPIFY_DOMAIN: str = os.getenv("SHOPIFY_MYSHOPIFY_DOMAIN", "")
     SHOPIFY_API_KEY: str = os.getenv("SHOPIFY_API_KEY", "")
@@ -93,3 +99,12 @@ class Settings(BaseSettings):
         extra = "ignore"
 
 settings = Settings()
+
+
+def legacy_user_api_enabled() -> bool:
+    raw = (settings.LEGACY_USER_API_ENABLED or "").strip().lower()
+    if raw in {"1", "true", "yes"}:
+        return True
+    if raw in {"0", "false", "no"}:
+        return False
+    return (settings.APP_ENV or "development").lower() not in {"production", "staging"}

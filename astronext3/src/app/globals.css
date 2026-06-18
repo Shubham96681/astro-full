@@ -45,6 +45,7 @@
 @import '../styles/whatsapp-chat-btn.css';
 @import '../styles/whatsapp-chat-widget.css';
 @import '../styles/mobile-layout.css';
+@import '../styles/responsive-site.css';
 @import '../App.css';
 
 @theme {

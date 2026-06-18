@@ -153,6 +153,14 @@ In addition to KP Astrology, Pravat Kumar Kar is also proficient in Numerology a
 Clients appreciate his honest guidance, logical explanations, and the genuine intent to empower rather than merely predict. His consultations are ideal for individuals who value accuracy, clarity, and a methodical approach to astrology and numerological insights.
 
 If you're seeking a knowledgeable, trustworthy, and logic-driven astrologer who blends the best of KP Astrology, Numerology, and Remedial Science, Pravat Kumar Kar is the name you can rely on.`,
+
+  'khushbu-singh': `My name is Khushboo Singh. I am a well-known Vedic astrologer based in Ayodhya, with over 7 years of dedicated experience in the field of astrology and spiritual guidance.
+
+I specialize in providing accurate astrological consultations, horoscope analysis, Kundli matching, career guidance, marriage predictions, and remedies based on ancient Vedic principles. Known for my insightful interpretations and compassionate approach, I have helped numerous individuals gain clarity and confidence in important life decisions.
+
+My deep understanding of planetary influences, combined with practical and personalized solutions, has earned the trust of many clients from various backgrounds. Committed to preserving the wisdom of Vedic astrology, I continue to guide people toward positive growth, harmony, success, and spiritual well-being.
+
+Areas of guidance include Vedic Astrology, Kundli Matching, Marriage & Relationship, Career Guidance, Business Guidance, Finance & Wealth, Health Astrology, and Education Guidance.`,
 };
 
 export function fullBioForSlug(slug: string): string | undefined {

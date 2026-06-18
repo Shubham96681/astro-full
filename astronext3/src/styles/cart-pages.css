@@ -1039,6 +1039,29 @@
   text-underline-offset: 3px;
 }
 
+@media (max-width: 768px) {
+  .cart-page--enrol-success {
+    padding-inline: var(--site-gutter-x, 1.25rem);
+  }
+
+  .enrol-success {
+    gap: 1.5rem;
+  }
+
+  .enrol-success__title {
+    font-size: clamp(1.65rem, 6vw, 2.15rem);
+    line-height: 1.2;
+  }
+
+  .enrol-success-card {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .enrol-success-card__list li {
+    font-size: 0.9rem;
+  }
+}
+
 @media (max-width: 480px) {
   .enrol-success-card__head {
     flex-direction: column-reverse;

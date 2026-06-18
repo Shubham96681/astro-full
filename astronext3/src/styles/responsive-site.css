@@ -1,0 +1,58 @@
+/**
+ * Cross-page responsive guardrails — loaded after page-specific CSS.
+ * Breakpoints align with the rest of the app: 1024 / 768 / 480px.
+ */
+
+.main-content,
+.page-view {
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.site-shell,
+.nav-header__shell {
+  min-width: 0;
+}
+
+/* Fluid media — prevent overflow from CMS / user content */
+.main-content img:not([class]),
+.main-content video,
+.main-content iframe,
+.page-view img:not([class]),
+.page-view video {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --site-gutter-x: clamp(1rem, 3vw, 2rem);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 4.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --site-gutter-x: 1.25rem;
+  }
+}
+
+/* Astrologer detail: book sticky + floating cart bar stacked */
+body.astro-detail-book-sticky-active.site-cart-bar-visible .main-content,
+body.astro-detail-book-sticky-active.site-cart-bar-visible .astro-detail-page__inner.site-shell {
+  padding-bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+body.astro-detail-book-sticky-active.site-cart-bar-visible .wa-chat-widget--floating {
+  bottom: calc(10.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+body.astro-detail-book-sticky-active.site-cart-bar-visible .floating-cart-bar {
+  bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 1240;
+}

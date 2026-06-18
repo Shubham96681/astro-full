@@ -24,6 +24,7 @@ SESSION_PRICES_BY_SLUG_BASE: Dict[str, Dict[str, float]] = {
     "jyoti-sharma": {"15": 250, "30": 500, "45": 750, "60": 1000},
     "astrologer-jyoti-sharma": {"15": 250, "30": 500, "45": 750, "60": 1000},
     "sushree-bibhuprada-b-priyadarshini": {"15": 250, "30": 500, "45": 750, "60": 1000},
+    "khushbu-singh": {"15": 499, "30": 999, "45": 1497, "60": 1996},
 }
 
 NAME_TO_SLUG_BASE: Dict[str, str] = {
@@ -36,12 +37,17 @@ NAME_TO_SLUG_BASE: Dict[str, str] = {
     "kriti joshi": "kriti-joshi",
     "pravat kumar kar": "pravat-kumar-kar",
     "pandit durga prasanna sahoo": "durga-shankar",
+    "satya swarup panda": "satya-swarup",
     "sathya swarup panda": "satya-swarup",
     "dr. sribatsha khadiratna": "dr-sribatsha-khadiratna",
     "sribatsha khadiratna": "dr-sribatsha-khadiratna",
+    "dr shubhra narang": "shubhra-narang",
+    "dr. shubhra narang": "shubhra-narang",
     "astrologer jyoti sharma": "jyoti-sharma",
     "jyoti sharma": "jyoti-sharma",
     "sushree bibhuprada b. priyadarshini": "sushree-bibhuprada-b-priyadarshini",
+    "khushbu singh": "khushbu-singh",
+    "khushboo singh": "khushbu-singh",
 }
 
 _LEGACY_THIRTY_MIN_AS_PPM: Dict[float, Dict[str, float]] = {

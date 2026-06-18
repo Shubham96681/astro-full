@@ -14,15 +14,12 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { ApiError } from '@/lib/api';
 import { OTP_LENGTH } from '@/lib/otpConstants';
+import { normalizeIndianMobile, restrictPhoneInput } from '@/lib/phone';
 
 function normalizeRedirect(raw: string | null): string | null {
   if (!raw || !raw.startsWith('/')) return null;
   if (raw.startsWith('//') || raw.startsWith('/api')) return null;
   return raw;
-}
-
-function cleanMobile(raw: string): string {
-  return raw.trim().replace(/\D/g, '').slice(-10);
 }
 
 type AuthStep = 'mobile' | 'otp';
@@ -62,7 +59,7 @@ export default function AuthPage({ mode: _mode }: { mode: 'login' | 'signup' }) 
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    const cleaned = cleanMobile(mobile);
+    const cleaned = normalizeIndianMobile(mobile);
     if (cleaned.length !== 10) {
       setError('Please enter a valid 10-digit mobile number');
       return;
@@ -227,7 +224,7 @@ export default function AuthPage({ mode: _mode }: { mode: 'login' | 'signup' }) 
                         type="tel"
                         className="auth-field__input auth-field__input--plain"
                         value={mobile}
-                        onChange={(e) => setMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                        onChange={(e) => setMobile(restrictPhoneInput(e.target.value))}
                         placeholder="10-digit number"
                         autoComplete="tel-national"
                         inputMode="numeric"

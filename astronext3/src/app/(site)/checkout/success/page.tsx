@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
 import { fetchOrderStatus, syncShopifyOrder, type OrderStatusResponse } from '@/lib/payments';
 import { ROUTES } from '@/routes/paths';
 
 function SuccessContent() {
   const searchParams = useSearchParams();
+  const { clearCart } = useCart();
   const txnid = searchParams.get('txnid') ?? '';
   const [order, setOrder] = useState<OrderStatusResponse | null>(null);
   const [error, setError] = useState('');
@@ -18,6 +20,9 @@ function SuccessContent() {
     fetchOrderStatus(txnid)
       .then(async (orderData) => {
         setOrder(orderData);
+        if (orderData.status === 'paid') {
+          clearCart();
+        }
         if (orderData.status === 'paid' && !orderData.shopify_synced) {
           try {
             await syncShopifyOrder(txnid);
@@ -27,7 +32,7 @@ function SuccessContent() {
         }
       })
       .catch(() => setError('Could not load order details.'));
-  }, [txnid]);
+  }, [txnid, clearCart]);
 
   return (
     <section className="cart-page site-shell">

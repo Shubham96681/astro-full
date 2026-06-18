@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getBackendApiBase } from '@/lib/backendUrl';
+import { getPaymentsBackendBase } from '@/lib/backendUrl';
 
 export async function POST(request: Request) {
   try {
@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     };
     const auth = request.headers.get('authorization');
     if (auth) headers.Authorization = auth;
-    const res = await fetch(`${getBackendApiBase()}/api/v1/payments/consultation/init`, {
+    const res = await fetch(`${getPaymentsBackendBase()}/api/v1/payments/consultation/init`, {
       method: 'POST',
       headers,
       body: await request.text(),

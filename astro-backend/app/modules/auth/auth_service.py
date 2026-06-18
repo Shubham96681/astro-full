@@ -9,6 +9,7 @@ import jwt
 from app.core.config import settings
 from app.modules.auth import otp_model
 from app.modules.users import user_model
+from app.utils.phone import normalize_indian_mobile
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +28,7 @@ def _generate_user_id() -> str:
 
 def normalize_mobile(phone: str) -> str:
     """10-digit mobile — same normalization as OTP / consultation guest flow."""
-    return phone.strip().lstrip("+").lstrip("91")[-10:]
+    return normalize_indian_mobile(phone)
 
 
 def find_user_by_phone(phone: str) -> dict | None:

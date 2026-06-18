@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { getBackendApiBase } from '@/lib/backendUrl';
+import { getPaymentsBackendBase } from '@/lib/backendUrl';
 
 export async function POST(request: Request) {
   try {
-    const res = await fetch(`${getBackendApiBase()}/api/v1/payments/enrolment/init`, {
+    const res = await fetch(`${getPaymentsBackendBase()}/api/v1/payments/enrolment/init`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

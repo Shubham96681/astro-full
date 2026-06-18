@@ -28,3 +28,21 @@
   /* Keep shell height — collapsing caused logo top clip on mobile scroll */
   min-height: auto;
 }
+
+@media (max-width: 1024px) {
+  .site-shell {
+    padding-left: var(--site-gutter-x, clamp(1rem, 3vw, 2rem));
+    padding-right: var(--site-gutter-x, clamp(1rem, 3vw, 2rem));
+  }
+}
+
+@media (max-width: 480px) {
+  .site-shell {
+    padding-left: var(--site-gutter-x, 1.25rem);
+    padding-right: var(--site-gutter-x, 1.25rem);
+  }
+
+  .nav-header__shell {
+    gap: 0.75rem;
+  }
+}

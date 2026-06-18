@@ -1,11 +1,8 @@
 import { getBackendApiBase } from '@/lib/backendUrl';
+import { normalizePhone10 } from '@/lib/phone';
 import { userIdFromPayload, verifyAccessToken } from '@/lib/server/jwtAuth';
 
-export function normalizePhone10(raw: string | null): string | null {
-  if (!raw) return null;
-  const ten = raw.replace(/\D/g, '').slice(-10);
-  return ten.length === 10 ? ten : null;
-}
+export { normalizePhone10 } from '@/lib/phone';
 
 /** Guest checkout: verify user_id matches phone via backend MySQL lookup. */
 export async function verifyGuestUserId(userId: string, phone10: string): Promise<boolean> {

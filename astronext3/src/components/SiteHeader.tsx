@@ -86,6 +86,11 @@ export default function SiteHeader({
 
   useEffect(() => {
     document.body.classList.toggle('nav-menu-open', menuOpen);
+    if (!menuOpen) {
+      requestAnimationFrame(() => {
+        window.dispatchEvent(new CustomEvent('site:nav-menu-closed'));
+      });
+    }
     return () => document.body.classList.remove('nav-menu-open');
   }, [menuOpen]);
 

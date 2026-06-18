@@ -5,6 +5,7 @@ import jwt
 from fastapi import Header, HTTPException
 
 from app.core.config import settings
+from app.utils.phone import normalize_indian_mobile
 
 
 def user_id_from_authorization(authorization: str | None) -> str | None:
@@ -30,8 +31,7 @@ def require_user_id(authorization: str | None) -> str:
 
 def has_mobile_on_file(user: dict) -> bool:
     raw = str(user.get("MOBILE") or "")
-    digits = raw.strip().lstrip("+").lstrip("91")[-10:]
-    return len(digits) == 10
+    return len(normalize_indian_mobile(raw)) == 10
 
 
 def public_user_dict(user: dict | None) -> dict:

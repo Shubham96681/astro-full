@@ -3,6 +3,8 @@ import type { Astrologer, SessionPrices } from './astrologersData';
 
 export const CONSULTATION_DURATIONS = [15, 30, 45, 60] as const;
 export type ConsultationDuration = (typeof CONSULTATION_DURATIONS)[number];
+export const DEFAULT_CONSULTATION_DURATION: ConsultationDuration = 15;
+export const CONSULTATION_GST_RATE = 0.18;
 
 /** Mirrors backend canonical_session_prices.py — used when API omits session_prices. */
 const CANONICAL_15_MIN_BY_SLUG: Record<string, number> = {
@@ -24,6 +26,7 @@ const CANONICAL_15_MIN_BY_SLUG: Record<string, number> = {
   'jyoti-sharma': 250,
   'astrologer-jyoti-sharma': 250,
   'sushree-bibhuprada-b-priyadarshini': 250,
+  'khushbu-singh': 499,
 };
 
 const CANONICAL_15_MIN_BY_NAME: Record<string, number> = {
@@ -41,6 +44,8 @@ const CANONICAL_15_MIN_BY_NAME: Record<string, number> = {
   'astrologer jyoti sharma': 250,
   'jyoti sharma': 250,
   'sushree bibhuprada b. priyadarshini': 250,
+  'khushbu singh': 499,
+  'khushboo singh': 499,
 };
 
 /** Older records stored 30-min session totals in price_per_minute. */
@@ -124,10 +129,56 @@ export function formatSessionPriceInr(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}`;
 }
 
-/** Listing cards — match detail page 15-min session price. */
+export function consultationGstInr(baseInr: number): number {
+  const total = Math.round(baseInr * (1 + CONSULTATION_GST_RATE));
+  return total - Math.round(baseInr);
+}
+
+export function consultationTotalInr(baseInr: number): number {
+  return Math.round(baseInr * (1 + CONSULTATION_GST_RATE));
+}
+
+export function consultationBaseForDuration(
+  astrologer: Pick<Astrologer, 'sessionPrices' | 'pricePerMinute' | 'slug' | 'name'>,
+  minutes: ConsultationDuration,
+): number {
+  return sessionPriceForDuration(astrologer as Astrologer, minutes);
+}
+
+export function consultationTotalForDuration(
+  astrologer: Pick<Astrologer, 'sessionPrices' | 'pricePerMinute' | 'slug' | 'name'>,
+  minutes: ConsultationDuration,
+): number {
+  return consultationTotalInr(consultationBaseForDuration(astrologer, minutes));
+}
+
+export function formatConsultationBase(
+  astrologer: Pick<Astrologer, 'sessionPrices' | 'pricePerMinute' | 'slug' | 'name'>,
+  minutes: ConsultationDuration,
+): string {
+  return formatSessionPriceInr(consultationBaseForDuration(astrologer, minutes));
+}
+
+export function formatConsultationTotal(
+  astrologer: Pick<Astrologer, 'sessionPrices' | 'pricePerMinute' | 'slug' | 'name'>,
+  minutes: ConsultationDuration,
+): string {
+  return formatSessionPriceInr(consultationTotalForDuration(astrologer, minutes));
+}
+
+export function formatConsultationTotalWithGstNote(
+  astrologer: Pick<Astrologer, 'sessionPrices' | 'pricePerMinute' | 'slug' | 'name'>,
+  minutes: ConsultationDuration,
+): string {
+  const base = consultationBaseForDuration(astrologer, minutes);
+  const total = consultationTotalInr(base);
+  return `${formatSessionPriceInr(total)} (incl. ${Math.round(CONSULTATION_GST_RATE * 100)}% GST)`;
+}
+
+/** Listing cards — 15-min session fee excl. GST. */
 export function formatListingSessionPrice(
   astrologer: Pick<Astrologer, 'sessionPrices' | 'pricePerMinute' | 'slug' | 'name'>,
 ): string {
-  const price15 = sessionPriceForDuration(astrologer as Astrologer, 15);
-  return `${formatSessionPriceInr(price15)} / 15 min`;
+  return `${formatConsultationBase(astrologer, 15)} / 15 min`;
 }
+

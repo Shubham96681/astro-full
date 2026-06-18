@@ -1,5 +1,6 @@
 import type { Astrologer } from '@/content/astrologersData';
-import { bioToParagraphs } from '@/content/astrologerFullBios';
+import { bioToParagraphs, fullBioForSlug } from '@/content/astrologerFullBios';
+import { lookupCanonicalTagline } from '@/content/canonicalTaglines';
 import { normalizeSessionPrices, resolveAstrologerPricing } from '@/content/astrologerPricing';
 import { astrologerParamMatches } from '@/lib/astrologerParamMatch';
 import { canonicalAstrologerSlug } from '@/lib/astrologerSlug';
@@ -42,7 +43,8 @@ type ApiListResponse = {
 export function mapAstrologerFromApi(row: ApiAstrologerPublic): Astrologer {
   const displayName = row.display_name || row.name;
   const slug = canonicalAstrologerSlug(row.slug, displayName);
-  const fullBio = row.bio?.trim() ?? '';
+  const apiBio = row.bio?.trim() ?? '';
+  const fullBio = apiBio || fullBioForSlug(slug) || '';
   const shortBio =
     bioToParagraphs(fullBio)[0] ||
     fullBio.slice(0, 280) ||
@@ -53,7 +55,7 @@ export function mapAstrologerFromApi(row: ApiAstrologerPublic): Astrologer {
     name: row.display_name || row.name,
     specialty: row.primary_expertise || row.expertise?.[0] || '',
     title: row.title,
-    tagline: row.tagline,
+    tagline: lookupCanonicalTagline(slug, displayName) || row.tagline,
     bio: shortBio,
     bioLong: fullBio,
     rating: row.rating,

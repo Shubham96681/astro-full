@@ -42,7 +42,7 @@ def _resolve_admin_token() -> str | None:
     import time
 
     env = (settings.SHOPIFY_ADMIN_ACCESS_TOKEN or "").strip()
-    if env.startswith("shpat_"):
+    if env.startswith("shpat_") or env.startswith("atkn_"):
         return env
 
     client_id = (settings.SHOPIFY_API_KEY or "").strip()
@@ -96,6 +96,10 @@ async def _admin_graphql(query: str, variables: dict) -> dict:
             },
             json={"query": query, "variables": variables},
         )
+        if res.status_code == 401:
+            _TOKEN_CACHE["token"] = ""
+            _TOKEN_CACHE["expires_at"] = 0.0
+            logger.error("Shopify Admin API 401 — check API key/secret or reinstall app")
         res.raise_for_status()
         return res.json()
 
@@ -193,9 +197,18 @@ async def _variant_id_for_product(product_id: int) -> str | None:
 
 async def sync_paid_order_to_shopify(order: dict) -> str | None:
     """Create a paid order in Shopify. Returns Shopify order GID or None."""
+    txnid = order.get("txnid", "")
     if order.get("shopify_order_id"):
         return order["shopify_order_id"]
 
+    try:
+        return await _sync_paid_order_to_shopify_impl(order)
+    except Exception as exc:
+        logger.error("Shopify sync failed for txnid=%s: %s", txnid, exc)
+        return None
+
+
+async def _sync_paid_order_to_shopify_impl(order: dict) -> str | None:
     items = []
     try:
         import json

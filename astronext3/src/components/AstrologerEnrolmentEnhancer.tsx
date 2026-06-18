@@ -3,25 +3,39 @@
 import { useEffect } from 'react';
 
 import { ENROL_OPEN_EVENT, type EnrolOpenDetail } from '@/lib/astroEnrolEvents';
+import {
+  fetchEnrolmentPlans,
+  findEnrolmentPlan,
+  formatEnrolmentInr,
+  seedEnrolmentPlans,
+  type EnrolmentPlan,
+} from '@/lib/enrolmentPricing';
+import {
+  applyEnrolmentPlansToDom,
+  getEnrolRoot,
+  hideEnrolPricingError,
+  showEnrolPricingError,
+  syncEnrolPaymentSummary,
+} from '@/lib/enrolmentPlansDom';
 import { initEnrolmentPayment, redirectToEnrolmentPayu } from '@/lib/enrolmentPayments';
+import { normalizeIndianMobile } from '@/lib/phone';
 
 const ROOT_ID = 'astro-enrol-root';
-
-function getEnrolRoot() {
-  return document.getElementById(ROOT_ID);
-}
 
 function getEnrolOverlay() {
   return document.getElementById('overlay');
 }
 
-/** Modal markup lives in #overlay — which is portaled to document.body when open. */
 function getEnrolFormScope() {
   return getEnrolOverlay();
 }
 
+type Props = {
+  initialPlans?: EnrolmentPlan[] | null;
+};
+
 /** Client-only behaviour for the enrolment page (modal, form, plan CTAs). */
-export default function AstrologerEnrolmentEnhancer() {
+export default function AstrologerEnrolmentEnhancer({ initialPlans = null }: Props) {
   useEffect(() => {
     const root = getEnrolRoot();
     if (!root) return;
@@ -54,6 +68,33 @@ export default function AstrologerEnrolmentEnhancer() {
     let lastFocus: Element | null = null;
     let paying = false;
     let savedScrollY = 0;
+    let enrolmentPlans: EnrolmentPlan[] = initialPlans ?? [];
+
+    if (initialPlans?.length) {
+      seedEnrolmentPlans(initialPlans);
+    }
+
+    const loadPlans = async (force = false) => {
+      try {
+        const plans = await fetchEnrolmentPlans(force ? { force: true } : undefined);
+        enrolmentPlans = plans;
+        applyEnrolmentPlansToDom(plans, document);
+        syncEnrolPaymentSummary(plans, document);
+        hideEnrolPricingError();
+      } catch {
+        if (!enrolmentPlans.length) {
+          showEnrolPricingError(() => {
+            void loadPlans(true);
+          });
+        }
+      }
+    };
+
+    if (enrolmentPlans.length) {
+      applyEnrolmentPlansToDom(enrolmentPlans, document);
+    } else {
+      void loadPlans();
+    }
 
     const lockBodyScroll = () => {
       savedScrollY = window.scrollY;
@@ -94,7 +135,7 @@ export default function AstrologerEnrolmentEnhancer() {
         .filter(Boolean);
 
     const openModal = (plan?: string | null) => {
-      const activeRoot = getEnrolRoot();
+      const activeRoot = document.getElementById(ROOT_ID);
       const activeOverlay = getEnrolOverlay();
       if (!activeRoot || !activeOverlay) return;
 
@@ -121,6 +162,7 @@ export default function AstrologerEnrolmentEnhancer() {
       lockBodyScroll();
       bindCloseButton();
       syncRoleLabels();
+      syncEnrolPaymentSummary(enrolmentPlans, activeOverlay);
       requestAnimationFrame(() => {
         activeOverlay.scrollTop = 0;
         activeOverlay.querySelector<HTMLElement>('.modal-body')?.scrollTo(0, 0);
@@ -163,7 +205,7 @@ export default function AstrologerEnrolmentEnhancer() {
     };
 
     const scrollToPricing = () => {
-      const section = getEnrolRoot()?.querySelector<HTMLElement>('#pricing');
+      const section = document.getElementById(ROOT_ID)?.querySelector<HTMLElement>('#pricing');
       if (!section) return;
       const navGap = 88;
       const top = section.getBoundingClientRect().top + window.scrollY - navGap;
@@ -173,7 +215,7 @@ export default function AstrologerEnrolmentEnhancer() {
     const onRootClick = (event: Event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      const activeRoot = getEnrolRoot();
+      const activeRoot = document.getElementById(ROOT_ID);
       if (!activeRoot) return;
 
       const pricingBtn = target.closest('[data-scroll-pricing], a[href="#pricing"]');
@@ -190,6 +232,11 @@ export default function AstrologerEnrolmentEnhancer() {
     };
 
     root.addEventListener('click', onRootClick);
+
+    const syncPaymentSummary = () => {
+      const formScope = getEnrolFormScope();
+      if (formScope) syncEnrolPaymentSummary(enrolmentPlans, formScope);
+    };
 
     const syncReferredByField = () => {
       const formScope = getEnrolFormScope();
@@ -213,6 +260,14 @@ export default function AstrologerEnrolmentEnhancer() {
         roleOpts.style.borderColor = '';
         roleOpts.style.boxShadow = '';
       }
+    };
+
+    const onPlanChange = (e: Event) => {
+      const target = e.target;
+      if (!(target instanceof HTMLSelectElement) || target.id !== 'fPlan') return;
+      syncPaymentSummary();
+      target.style.borderColor = '';
+      target.style.boxShadow = '';
     };
 
     const onReferredByChange = (e: Event) => {
@@ -240,6 +295,7 @@ export default function AstrologerEnrolmentEnhancer() {
     };
 
     document.addEventListener('change', onRoleChange);
+    document.addEventListener('change', onPlanChange);
     document.addEventListener('change', onReferredByChange);
     document.addEventListener('click', onDocumentClick, true);
     syncReferredByField();
@@ -290,7 +346,7 @@ export default function AstrologerEnrolmentEnhancer() {
         markInvalid(email);
         ok = false;
       }
-      const phoneDigits = phone.value.replace(/\D/g, '').slice(-10);
+      const phoneDigits = normalizeIndianMobile(phone.value);
       if (phoneDigits.length !== 10) {
         markInvalid(phone);
         ok = false;
@@ -317,7 +373,11 @@ export default function AstrologerEnrolmentEnhancer() {
       }
       if (!ok) return;
 
-      const plan = planSelect?.value || planSelect?.options[planSelect.selectedIndex]?.text || 'Silver — ₹3,999/yr';
+      const plan =
+        planSelect?.value ||
+        planSelect?.options[planSelect.selectedIndex]?.text ||
+        enrolmentPlans[0]?.select_label ||
+        'Silver';
       let referred_by = referredBySource;
       if (referredBySource === 'Any user') {
         referred_by = `Any user — ${referrerName?.value.trim() ?? ''}`;
@@ -335,6 +395,23 @@ export default function AstrologerEnrolmentEnhancer() {
           plan,
           referred_by: referred_by || undefined,
         });
+
+        const matched = findEnrolmentPlan(plan, enrolmentPlans);
+        if (matched) {
+          const payuAmount = payment.payu_fields.find((field) => field.name === 'amount')?.value;
+          const actualTotal = payuAmount ? Number.parseFloat(payuAmount) : Number.NaN;
+          if (
+            !Number.isFinite(actualTotal) ||
+            Math.abs(actualTotal - matched.total_amount_inr) > 0.01
+          ) {
+            setSubmitting(false);
+            window.alert(
+              `Payment could not be started: expected ₹${formatEnrolmentInr(matched.total_amount_inr)} (incl. GST) but the server returned ₹${Number.isFinite(actualTotal) ? formatEnrolmentInr(actualTotal) : 'an invalid amount'}. Refresh the page and try again.`,
+            );
+            return;
+          }
+        }
+
         redirectToEnrolmentPayu(payment.payu_action, payment.payu_fields);
       } catch (err) {
         setSubmitting(false);
@@ -361,10 +438,12 @@ export default function AstrologerEnrolmentEnhancer() {
       root.removeEventListener('click', onRootClick);
       document.removeEventListener('submit', onFormSubmit);
       document.removeEventListener('change', onRoleChange);
+      document.removeEventListener('change', onPlanChange);
       document.removeEventListener('change', onReferredByChange);
       document.removeEventListener('click', onDocumentClick, true);
       document.removeEventListener('keydown', onKeyDown);
       window.removeEventListener(ENROL_OPEN_EVENT, onEnrolOpen);
+      hideEnrolPricingError();
       unlockBodyScroll();
       getEnrolOverlay()?.classList.remove('open');
       unmountPortal();
@@ -374,7 +453,7 @@ export default function AstrologerEnrolmentEnhancer() {
         overlayAnchor.remove();
       }
     };
-  }, []);
+  }, [initialPlans]);
 
   return null;
 }

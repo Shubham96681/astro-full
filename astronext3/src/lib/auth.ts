@@ -1,6 +1,7 @@
 import { ApiError } from '@/lib/api';
 import { clearAuthCookies, setAuthCookies } from '@/lib/authCookies';
 import { isTokenExpired } from '@/lib/jwt';
+import { normalizeIndianMobile } from '@/lib/phone';
 
 const AUTH_PROXY = '/api/auth';
 const AUTH_FETCH_TIMEOUT_MS = 5_000;
@@ -57,8 +58,8 @@ export function persistNewSession(res: AuthResponse, fallbackName?: string): Aut
   const u = res.user as Record<string, unknown>;
   const mobileRaw = u.mobile as string | undefined;
   const mobile =
-    mobileRaw && String(mobileRaw).replace(/\D/g, '').length >= 10
-      ? String(mobileRaw).replace(/\D/g, '').slice(-10)
+    mobileRaw && normalizeIndianMobile(String(mobileRaw)).length === 10
+      ? normalizeIndianMobile(String(mobileRaw))
       : undefined;
   const user: AuthUser = {
     id: (u.UserId as string) ?? (u.id as string) ?? '',

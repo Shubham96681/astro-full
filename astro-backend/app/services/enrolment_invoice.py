@@ -39,6 +39,8 @@ def generate_invoice_pdf(enrolment: dict) -> bytes:
         (f"Experience: {enrolment.get('experience') or '—'}", 11),
         (f"Referred by: {enrolment.get('referred_by') or '—'}", 11),
         ("", 10),
+        (f"Plan fee: Rs {enrolment.get('base_amount_inr', enrolment.get('amount_inr', 0)):,.0f}", 11),
+        (f"GST (18%): Rs {enrolment.get('gst_inr', 0):,.0f}", 11),
         (f"Amount paid: Rs {enrolment.get('amount_inr', 0):,.0f}", 13),
         ("", 10),
         ("Thank you for joining AstroNext as a Founding Astrologer.", 11),

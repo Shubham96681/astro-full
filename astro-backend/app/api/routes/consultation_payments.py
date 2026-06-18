@@ -8,8 +8,10 @@ from fastapi.responses import RedirectResponse
 
 from app.core.config import settings
 from app.modules.astrologers.astrologer_service import astrologer_service
+from app.modules.astrologers.canonical_session_prices import lookup_canonical_session_prices
 from app.modules.astrologers.pricing import enrich_session_prices, session_price_for_duration
 from app.modules.billing import billing_model
+from app.modules.billing.consultation_gst import consultation_gst_inr, consultation_total_inr
 from app.modules.billing.billing_schemas import (
     ConsultationInitRequest,
     ConsultationInitResponse,
@@ -72,15 +74,37 @@ def _amount_str(total_inr: float) -> str:
     return f"{total_inr:.2f}"
 
 
-async def _resolve_consultation_amount(body: ConsultationInitRequest) -> tuple[float, float]:
-    """Return (total_inr, price_per_minute) validated against stored astrologer pricing."""
-    client_total = body.price_per_minute * body.duration_minutes
-    astro = await astrologer_service.get_by_id(body.astrologer_id)
-    if astro is None:
-        return client_total, body.price_per_minute
+def _expected_from_canonical(slug: str, name: str, duration_minutes: int) -> float | None:
+    session_prices = lookup_canonical_session_prices(slug, name)
+    if not session_prices:
+        return None
+    return session_price_for_duration(session_prices, duration_minutes)
 
-    session_prices = enrich_session_prices(astro.model_dump())
-    expected = session_price_for_duration(session_prices, body.duration_minutes)
+
+async def _resolve_consultation_amount(body: ConsultationInitRequest) -> tuple[float, float]:
+    """Return (base_inr, price_per_minute) validated against stored or canonical pricing."""
+    client_total = body.price_per_minute * body.duration_minutes
+    expected: float | None = None
+
+    try:
+        astro = await astrologer_service.get_by_id(body.astrologer_id)
+        if astro is not None:
+            session_prices = enrich_session_prices(astro.model_dump())
+            expected = session_price_for_duration(session_prices, body.duration_minutes)
+    except Exception as exc:
+        logger.warning(
+            "Astrologer lookup failed for %s — using canonical pricing: %s",
+            body.astrologer_id,
+            exc,
+        )
+
+    if expected is None:
+        expected = _expected_from_canonical(
+            body.astrologer_slug,
+            body.astrologer_name,
+            body.duration_minutes,
+        )
+
     if expected is None:
         return client_total, body.price_per_minute
 
@@ -104,7 +128,9 @@ async def init_consultation_payment(body: ConsultationInitRequest):
     _ensure_payu()
 
     txnid = _make_txnid()
-    total_inr, price_per_minute = await _resolve_consultation_amount(body)
+    base_inr, price_per_minute = await _resolve_consultation_amount(body)
+    gst_inr = consultation_gst_inr(base_inr)
+    total_inr = consultation_total_inr(base_inr)
     amount = _amount_str(total_inr)
     amount_paise = int(round(total_inr * 100))
     email = body.email.strip() or f"{body.phone}@astronext.local"

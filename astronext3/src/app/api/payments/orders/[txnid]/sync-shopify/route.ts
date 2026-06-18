@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import { getBackendApiBase } from '@/lib/backendUrl';
+import { getPaymentsBackendBase } from '@/lib/backendUrl';
 
 type RouteContext = { params: Promise<{ txnid: string }> };
 
@@ -8,7 +8,7 @@ export async function POST(_request: Request, context: RouteContext) {
   try {
     const { txnid } = await context.params;
     const res = await fetch(
-      `${getBackendApiBase()}/api/v1/payments/orders/${encodeURIComponent(txnid)}/sync-shopify`,
+      `${getPaymentsBackendBase()}/api/v1/payments/orders/${encodeURIComponent(txnid)}/sync-shopify`,
       { method: 'POST', headers: { Accept: 'application/json' } },
     );
     const data = await res.json();

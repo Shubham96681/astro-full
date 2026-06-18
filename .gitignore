@@ -38,3 +38,7 @@ _astro-full-push/
 # Logs
 *.log
 logs/
+
+# Local one-off scripts
+payu-commit.ps1
+payu-commit-report.txt

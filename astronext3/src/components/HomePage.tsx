@@ -150,7 +150,12 @@ export default function HomePage({ products = [] }: HomePageProps) {
                 </li>
               ))}
             </ul>
-            <button type="button" className="cosmic-cta-btn" onClick={() => router.push(ROUTES.kundali)}>
+            <button
+              type="button"
+              className="cosmic-cta-btn"
+              onClick={() => router.push(ROUTES.kundali)}
+              suppressHydrationWarning
+            >
               {HOME_KUNDLI_CTA}
             </button>
           </div>
@@ -170,6 +175,7 @@ export default function HomePage({ products = [] }: HomePageProps) {
           className="puja-promo-btn puja-promo-btn--inactive"
           aria-disabled="true"
           tabIndex={-1}
+          suppressHydrationWarning
         >
           Book Your Puja
         </button>
@@ -237,6 +243,7 @@ export default function HomePage({ products = [] }: HomePageProps) {
               className="home-products-pagination__btn"
               onClick={() => setProductsPage((p) => Math.max(1, p - 1))}
               disabled={safeProductsPage === 1}
+              suppressHydrationWarning
             >
               Previous
             </button>
@@ -248,6 +255,7 @@ export default function HomePage({ products = [] }: HomePageProps) {
               className="home-products-pagination__btn"
               onClick={() => setProductsPage((p) => Math.min(totalProductPages, p + 1))}
               disabled={safeProductsPage === totalProductPages}
+              suppressHydrationWarning
             >
               Next
             </button>
@@ -277,11 +285,18 @@ export default function HomePage({ products = [] }: HomePageProps) {
             <div className="why-contact-strip">
               <p className="why-contact-label">Contact us for any service</p>
               <div className="why-contact-row">
-                <input type="email" className="why-contact-input" placeholder="Your Email" aria-label="Your email" />
+                <input
+                  type="email"
+                  className="why-contact-input"
+                  placeholder="Your Email"
+                  aria-label="Your email"
+                  suppressHydrationWarning
+                />
                 <button
                   type="button"
                   className="why-contact-btn"
                   onClick={() => document.querySelector('.mega-footer')?.scrollIntoView({ behavior: 'smooth' })}
+                  suppressHydrationWarning
                 >
                   Contact Now
                 </button>
@@ -300,6 +315,7 @@ export default function HomePage({ products = [] }: HomePageProps) {
                 className="faq-item-header"
                 role="button"
                 tabIndex={0}
+                suppressHydrationWarning
                 onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {

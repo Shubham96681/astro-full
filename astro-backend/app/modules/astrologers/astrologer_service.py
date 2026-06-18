@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from typing import List, Optional
 
 from app.modules.astrologers.astrologer_repository import astrologer_repository
+from app.modules.astrologers.canonical_taglines import lookup_canonical_tagline
 from app.modules.astrologers.pricing import (
     derive_session_prices,
     enrich_session_prices,
@@ -53,6 +54,12 @@ def _prepare_document(doc: dict) -> dict:
     ppm = price_per_minute_from_session_prices(session_prices)
     if ppm is not None:
         prepared["price_per_minute"] = ppm
+    tagline = lookup_canonical_tagline(
+        str(prepared.get("slug") or ""),
+        str(prepared.get("display_name") or prepared.get("name") or ""),
+    )
+    if tagline:
+        prepared["tagline"] = tagline
     return prepared
 
 

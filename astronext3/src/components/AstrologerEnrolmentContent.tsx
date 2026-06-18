@@ -1,13 +1,15 @@
-import { ASTROLOGER_ENROLMENT_BODY } from '@/content/astrologerEnrolmentBody';
+type Props = {
+  html: string;
+};
 
 /** Server-rendered enrolment markup — keeps HTML out of the client hydration tree. */
-export default function AstrologerEnrolmentContent() {
+export default function AstrologerEnrolmentContent({ html }: Props) {
   return (
     <div
       id="astro-enrol-root"
       className="astro-enrol"
       suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: ASTROLOGER_ENROLMENT_BODY }}
+      dangerouslySetInnerHTML={{ __html: html }}
     />
   );
 }

@@ -1,9 +1,5 @@
 /* Site header extensions for /astrologers/join */
 
-.main-content--enrol {
-  padding-top: 0;
-}
-
 .page-view--enrol {
   min-height: 0;
 }
@@ -253,6 +249,7 @@
 
 body.site-enrol-modal-open .nav-header,
 body.site-enrol-modal-open .wa-chat-widget--floating,
+body.site-enrol-modal-open .enrol-callback-widget--floating,
 body.site-enrol-modal-open .site-cart-drawer,
 body.site-enrol-modal-open .site-cart-backdrop {
   z-index: 100 !important;
@@ -357,5 +354,159 @@ body.site-enrol-modal-open .site-cart-backdrop {
 
   .astro-enrol-header__cta {
     transition: none;
+  }
+}
+
+.astro-enrol .pcard .gst-note {
+  margin-top: 4px;
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.astro-enrol .enrol-payment-summary {
+  margin: -4px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+
+.astro-enrol .enrol-payment-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs-14);
+  color: var(--ink-500);
+}
+
+.astro-enrol .enrol-payment-summary__row + .enrol-payment-summary__row {
+  margin-top: 8px;
+}
+
+.astro-enrol .enrol-payment-summary__total {
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+  color: var(--ink-800);
+}
+
+.enrol-pricing-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid rgba(178, 56, 74, 0.28);
+  border-radius: 12px;
+  background: rgba(178, 56, 74, 0.06);
+}
+
+.enrol-pricing-error__text {
+  margin: 0;
+  flex: 1 1 220px;
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+
+.enrol-pricing-error__retry {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px solid var(--ink-300);
+  border-radius: 999px;
+  background: #fff;
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: var(--ink-800);
+  cursor: pointer;
+}
+
+.enrol-pricing-error__retry:hover {
+  border-color: var(--ink-500);
+}
+
+/* Floating callback CTA — /astrologers/join only (replaces WhatsApp widget) */
+.enrol-callback-widget--floating {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+}
+
+.enrol-callback-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.35rem;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  background: linear-gradient(135deg, #ffb020 0%, #ff5c00 55%, #e63900 100%);
+  color: #fff;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgba(120, 30, 0, 0.35);
+  box-shadow:
+    0 4px 18px rgba(255, 92, 0, 0.45),
+    0 0 0 0 rgba(255, 140, 0, 0.55);
+  animation: enrol-callback-blink 1.25s ease-in-out infinite;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+@keyframes enrol-callback-blink {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+    box-shadow:
+      0 4px 18px rgba(255, 92, 0, 0.45),
+      0 0 0 0 rgba(255, 140, 0, 0.55);
+  }
+
+  50% {
+    transform: scale(1.04);
+    filter: brightness(1.12);
+    box-shadow:
+      0 8px 28px rgba(255, 92, 0, 0.7),
+      0 0 0 12px rgba(255, 140, 0, 0);
+  }
+}
+
+.enrol-callback-btn:hover {
+  animation: none;
+  background: linear-gradient(135deg, #ffc040 0%, #ff6a1a 55%, #ff4500 100%);
+  color: #fff;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 32px rgba(255, 92, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enrol-callback-btn {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .enrol-callback-widget--floating {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .enrol-callback-btn {
+    width: 100%;
+    font-size: 0.875rem;
+    padding: 0.75rem 1rem;
   }
 }

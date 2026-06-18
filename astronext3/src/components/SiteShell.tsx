@@ -6,15 +6,18 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ArrowRight, Check, Minus, Plus, Trash2, X } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import ScrollToTop from '@/components/ScrollToTop';
+import AstrologerEnrolCallbackButton from '@/components/AstrologerEnrolCallbackButton';
 import WhatsAppChatButton from '@/components/WhatsAppChatButton';
 import FloatingCartBar from '@/components/FloatingCartBar';
 import CheckoutPaySticky from '@/components/CheckoutPaySticky';
+import AstrologerBookSticky from '@/components/AstrologerBookSticky';
 import FooterSocialLinks from '@/components/FooterSocialLinks';
 const FOOTER_LOGO_SRC = '/brand/astronext-full-logo-enrol.svg';
 import { getNavLogoThemeFromPath } from '@/content/logoThemes';
 import {
   isAstrologerDetailPath,
   isAstrologerEnrolPath,
+  isAstrologersJoinMainPage,
   isHeroOverlayPath,
   pathnameToTab,
   ROUTES,
@@ -27,20 +30,22 @@ import {
 } from '@/content/siteCopy';
 import { CartProvider, useCart } from '@/context/CartContext';
 import { CheckoutStickyProvider, useCheckoutSticky } from '@/context/CheckoutStickyContext';
+import { AstrologerBookStickyProvider, useAstrologerBookSticky } from '@/context/AstrologerBookStickyContext';
 import { PujaBookingProvider, usePujaBooking } from '@/context/PujaBookingContext';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { scrollToPageTopAfterNav } from '@/lib/scrollToPageTop';
 import { formatInr } from '@/lib/formatInr';
 function SiteShellInner({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const activeTab = pathnameToTab(pathname);
   const isEnrolPage = isAstrologerEnrolPath(pathname);
+  const isJoinAstrologerPage = isAstrologersJoinMainPage(pathname);
   const navLogoTheme = getNavLogoThemeFromPath(pathname);
   const isHeroOverlayPage =
     isHeroOverlayPath(pathname) && !isAstrologerDetailPath(pathname) && !isEnrolPage;
   const { cartCount, cartItems, subtotal, incrementQty, decrementQty, removeFromCart } = useCart();
   const { snapshot: checkoutSticky } = useCheckoutSticky();
+  const { snapshot: astrologerBookSticky } = useAstrologerBookSticky();
   const { selectedPuja, closePujaModal } = usePujaBooking();
   const [isScrolled, setIsScrolled] = useState(false);
   const [bookingForm, setBookingForm] = useState({ name: '', dob: '', gotra: '' });
@@ -63,7 +68,6 @@ function SiteShellInner({ children }: { children: ReactNode }) {
       activeTab !== 'signup' &&
       'nav-header--inner',
     isScrolled && 'scrolled',
-    isEnrolPage && 'nav-header--enrol',
   ]
     .filter(Boolean)
     .join(' ');
@@ -82,12 +86,14 @@ function SiteShellInner({ children }: { children: ReactNode }) {
   useEffect(() => {
     setIsScrolled(false);
     setCartOpen(false);
-    scrollToPageTopAfterNav();
   }, [pathname]);
+
+  const isAstrologerDetail = isAstrologerDetailPath(pathname);
 
   const showFloatingCartBar =
     cartCount > 0 &&
     !cartOpen &&
+    !isAstrologerDetail &&
     activeTab !== 'cart' &&
     activeTab !== 'login' &&
     activeTab !== 'signup';
@@ -195,7 +201,7 @@ function SiteShellInner({ children }: { children: ReactNode }) {
       <SiteHeader
         headerClassName={navHeaderClass}
         logoTheme={navLogoTheme}
-        logoCompact={isScrolled && !isHeroOverlayPage && activeTab !== 'home' && !isEnrolPage}
+        logoCompact={isScrolled && !isHeroOverlayPage && activeTab !== 'home'}
         logoPriority={activeTab === 'home' || isHeroOverlayPage}
         cartCount={cartCount}
         cartOpen={cartOpen}
@@ -207,8 +213,7 @@ function SiteShellInner({ children }: { children: ReactNode }) {
           activeTab !== 'home' &&
           activeTab !== 'login' &&
           activeTab !== 'signup' &&
-          !isHeroOverlayPage &&
-          !isEnrolPage
+          !isHeroOverlayPage
             ? 'main-content--with-nav-gap'
             : ''
         } ${isHeroOverlayPage ? 'main-content--hero-overlay' : ''} ${isEnrolPage ? 'main-content--enrol' : ''}`}
@@ -244,7 +249,7 @@ function SiteShellInner({ children }: { children: ReactNode }) {
                   <Link href="/refund">Refund Policy</Link>
                 </li>
                 <li>
-                  <Link href="/terms">Terms of Service</Link>
+                  <Link href="/terms">Terms &amp; Conditions</Link>
                 </li>
               </ul>
             </nav>
@@ -408,7 +413,13 @@ function SiteShellInner({ children }: { children: ReactNode }) {
 
       {checkoutUiReady && checkoutSticky ? <CheckoutPaySticky {...checkoutSticky} /> : null}
 
-      <WhatsAppChatButton className="wa-chat-widget--floating" />
+      {isJoinAstrologerPage ? (
+        <AstrologerEnrolCallbackButton />
+      ) : (
+        <WhatsAppChatButton className="wa-chat-widget--floating" />
+      )}
+
+      {astrologerBookSticky ? <AstrologerBookSticky {...astrologerBookSticky} /> : null}
 
       {selectedPuja && (
         <div className="modal-overlay">
@@ -510,9 +521,11 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   return (
     <CartProvider>
       <CheckoutStickyProvider>
-        <PujaBookingProvider>
-          <SiteShellInner>{children}</SiteShellInner>
-        </PujaBookingProvider>
+        <AstrologerBookStickyProvider>
+          <PujaBookingProvider>
+            <SiteShellInner>{children}</SiteShellInner>
+          </PujaBookingProvider>
+        </AstrologerBookStickyProvider>
       </CheckoutStickyProvider>
     </CartProvider>
   );

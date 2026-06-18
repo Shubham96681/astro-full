@@ -104,7 +104,7 @@ async def save_mobile(body: PhoneLookupRequest, authorization: str = Header(None
 @router.post("/send-otp", status_code=200)
 async def send_otp(body: SendOtpRequest):
     """Generate a 4-digit OTP and send it to the user's WhatsApp number."""
-    mobile = body.mobile.strip().lstrip("+").lstrip("91")
+    mobile = auth_service.normalize_mobile(body.mobile)
     if len(mobile) != 10 or not mobile.isdigit():
         raise HTTPException(status_code=400, detail="Provide a valid 10-digit mobile number")
     try:
@@ -121,7 +121,7 @@ async def send_otp(body: SendOtpRequest):
 @router.post("/verify-otp", response_model=AuthResponse)
 async def verify_otp(body: VerifyOtpRequest):
     """Verify OTP and return a JWT access token."""
-    mobile = body.mobile.strip().lstrip("+").lstrip("91")
+    mobile = auth_service.normalize_mobile(body.mobile)
     try:
         token = auth_service.verify_otp(mobile, body.otp.strip())
         from app.modules.users import user_model

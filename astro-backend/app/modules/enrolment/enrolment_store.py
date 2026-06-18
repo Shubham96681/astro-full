@@ -1,10 +1,11 @@
 """File-based enrolment storage — JSON index + CSV export on payment."""
 import csv
 import json
-import re
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
+
+from app.utils.phone import normalize_indian_mobile
 
 _DATA_DIR = Path(__file__).resolve().parents[3] / "data"
 _RECORDS_FILE = _DATA_DIR / "enrolment_records.json"
@@ -24,6 +25,8 @@ PLAN_AMOUNTS: dict[str, float] = {
     "diamond": 9999.0,
 }
 
+GST_RATE = 0.18
+
 
 def _ensure_dirs() -> None:
     _DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -31,18 +34,55 @@ def _ensure_dirs() -> None:
 
 
 def normalize_phone(raw: str) -> str:
-    digits = re.sub(r"\D", "", raw or "")
-    if len(digits) > 10:
-        digits = digits[-10:]
-    return digits
+    return normalize_indian_mobile(raw)
 
 
-def plan_amount_inr(plan: str) -> float:
+def plan_base_amount_inr(plan: str) -> float:
     lower = (plan or "").lower()
     for key, amount in PLAN_AMOUNTS.items():
         if key in lower:
             return amount
     return PLAN_AMOUNTS["silver"]
+
+
+def plan_gst_inr(plan: str) -> float:
+    base = plan_base_amount_inr(plan)
+    total = round(base * (1 + GST_RATE))
+    return float(total - base)
+
+
+def plan_amount_inr(plan: str) -> float:
+    """Total payable at checkout, including 18% GST."""
+    base = plan_base_amount_inr(plan)
+    return float(round(base * (1 + GST_RATE)))
+
+
+def _format_inr(amount: float) -> str:
+    return f"{int(round(amount)):,}"
+
+
+def list_enrolment_plans() -> list[dict]:
+    """Public plan catalogue — single source of truth for UI and checkout."""
+    plans: list[dict] = []
+    for key, base in PLAN_AMOUNTS.items():
+        gst = plan_gst_inr(key)
+        total = plan_amount_inr(key)
+        label = key.capitalize()
+        plans.append(
+            {
+                "key": key,
+                "label": label,
+                "base_amount_inr": base,
+                "gst_rate": GST_RATE,
+                "gst_amount_inr": gst,
+                "total_amount_inr": total,
+                "select_label": (
+                    f"{label} — ₹{_format_inr(base)}/yr + {int(GST_RATE * 100)}% GST "
+                    f"(₹{_format_inr(total)} total)"
+                ),
+            }
+        )
+    return plans
 
 
 def _load_records() -> dict:

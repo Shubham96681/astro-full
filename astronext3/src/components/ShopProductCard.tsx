@@ -57,13 +57,20 @@ export default function ShopProductCard({
         aria-label={saved ? 'Remove from saved' : 'Save product'}
         aria-pressed={saved}
         onClick={() => setSaved((v) => !v)}
+        suppressHydrationWarning
       >
         <Heart size={22} strokeWidth={2} fill={saved ? 'currentColor' : 'none'} />
       </button>
 
       <div className="shop-card__media">
         {onSelect ? (
-          <button type="button" className="shop-card__img-btn" onClick={onSelect} aria-label={`View ${name}`}>
+          <button
+            type="button"
+            className="shop-card__img-btn"
+            onClick={onSelect}
+            aria-label={`View ${name}`}
+            suppressHydrationWarning
+          >
             <div className="shop-card__img">
               <div className="shop-card__img-stage">{imageStage}</div>
             </div>
@@ -95,6 +102,7 @@ export default function ShopProductCard({
               className="shop-card__qty-btn shop-card__qty-btn--minus"
               aria-label="Decrease quantity"
               onClick={onDecrement}
+              suppressHydrationWarning
             >
               <Minus size={15} strokeWidth={2.5} aria-hidden />
             </button>
@@ -106,6 +114,7 @@ export default function ShopProductCard({
               className="shop-card__qty-btn shop-card__qty-btn--plus"
               aria-label="Increase quantity"
               onClick={onIncrement}
+              suppressHydrationWarning
             >
               <Plus size={15} strokeWidth={2.5} aria-hidden />
             </button>
@@ -117,6 +126,7 @@ export default function ShopProductCard({
             aria-label="Add to cart"
             disabled={!inStock}
             onClick={onAddToCart}
+            suppressHydrationWarning
           >
             <ShoppingCart size={18} strokeWidth={2} aria-hidden />
             <span>Add</span>
@@ -125,7 +135,7 @@ export default function ShopProductCard({
       </div>
 
       {onSelect ? (
-        <button type="button" className="shop-card__title-btn" onClick={onSelect}>
+        <button type="button" className="shop-card__title-btn" onClick={onSelect} suppressHydrationWarning>
           {name}
         </button>
       ) : (

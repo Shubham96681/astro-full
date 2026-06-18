@@ -208,6 +208,9 @@ export const FOOTER_CONTACT_INTRO_2 =
 
 export const SUPPORT_EMAIL = 'support@astronext.ai';
 
+/** Founding astrologer registration — callback form (join page floating CTA) */
+export const ASTROLOGER_CALLBACK_FORM_URL = 'https://forms.gle/AAWRWjJaUsMTTMSbA';
+
 export const FACEBOOK_URL = 'https://www.facebook.com/share/1ahJd4RaQo/?mibextid=wwXIfr';
 export const INSTAGRAM_URL = 'https://www.instagram.com/astronext.ai?igsh=aW0zY3NydjQ1MG5w';
 

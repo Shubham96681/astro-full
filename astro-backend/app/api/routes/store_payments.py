@@ -19,6 +19,7 @@ from app.modules.orders.order_schemas import (
 )
 from app.modules.users import user_model
 from app.services.payu import build_request_hash, build_response_hash, verify_response_hash
+from app.utils.phone import normalize_indian_mobile
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +51,7 @@ def _ensure_payu() -> None:
 
 
 def _normalize_mobile(raw: str) -> str:
-    return raw.strip().lstrip("+").lstrip("91")[-10:]
+    return normalize_indian_mobile(raw)
 
 
 async def _sync_order_to_shopify(txnid: str, *, attempts: int = 3) -> str | None:
@@ -275,10 +276,15 @@ async def payu_return(request: Request):
 
     if payu_status.lower() == "success":
         store_order_model.update_status(txnid, "paid", mihpayid, payu_status)
-        try:
-            await _sync_order_to_shopify(txnid)
-        except Exception as exc:
-            logger.error("Shopify order sync failed for txnid=%s: %s", txnid, exc)
+        shopify_id = await _sync_order_to_shopify(txnid)
+        if shopify_id:
+            logger.info("Auto-synced paid order %s to Shopify %s", txnid, shopify_id)
+        else:
+            logger.warning(
+                "Shopify auto-sync missed for %s — success page or POST /orders/%s/sync-shopify will retry",
+                txnid,
+                txnid,
+            )
         return RedirectResponse(
             url=f"{settings.FRONTEND_BASE_URL}/checkout/success?txnid={urllib.parse.quote(txnid)}",
             status_code=303,
@@ -317,14 +323,18 @@ async def retry_shopify_sync(txnid: str):
     if order.get("shopify_order_id"):
         return {"txnid": txnid, "shopify_order_id": order["shopify_order_id"], "synced": True}
 
-    shopify_id = await _sync_order_to_shopify(txnid)
+    try:
+        shopify_id = await _sync_order_to_shopify(txnid)
+    except Exception as exc:
+        logger.error("Shopify sync retry error for %s: %s", txnid, exc)
+        raise HTTPException(status_code=502, detail="Shopify sync failed") from exc
+
     if not shopify_id:
         raise HTTPException(
             status_code=502,
             detail=(
                 "Could not create order in Shopify. "
-                "Move write_orders to required scopes, release the app, reinstall on the store, "
-                "then call this endpoint again."
+                "Check SHOPIFY_API_KEY/SECRET and write_orders scope, then retry."
             ),
         )
     return {"txnid": txnid, "shopify_order_id": shopify_id, "synced": True}

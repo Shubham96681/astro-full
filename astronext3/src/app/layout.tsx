@@ -3,6 +3,13 @@ import { AuthProvider } from '@/context/AuthContext';
 import { SITE_HEADING } from '@/content/siteCopy';
 import './globals.css';
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  interactiveWidget: 'resizes-content',
+} as const;
+
 export const metadata: Metadata = {
   title: `Astronext.ai — ${SITE_HEADING}`,
   description:

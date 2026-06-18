@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import AstrologerEnrolmentContent from '@/components/AstrologerEnrolmentContent';
 import AstrologerEnrolmentEnhancer from '@/components/AstrologerEnrolmentEnhancer';
 import AstrologerEnrolValueVisual from '@/components/AstrologerEnrolValueVisual';
+import { renderEnrolmentBody } from '@/lib/enrolmentBody';
+import { fetchEnrolmentPlansServer } from '@/lib/server/fetchEnrolmentPlans';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { ROUTES } from '@/routes/paths';
 
@@ -20,12 +22,15 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-export default function Page() {
+export default async function Page() {
+  const plans = await fetchEnrolmentPlansServer();
+  const html = renderEnrolmentBody(plans);
+
   return (
     <>
-      <AstrologerEnrolmentContent />
+      <AstrologerEnrolmentContent html={html} />
       <AstrologerEnrolValueVisual />
-      <AstrologerEnrolmentEnhancer />
+      <AstrologerEnrolmentEnhancer initialPlans={plans} />
     </>
   );
 }

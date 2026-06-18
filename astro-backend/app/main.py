@@ -17,6 +17,9 @@ async def lifespan(app: FastAPI):
 async def _startup() -> None:
     from app.core.firebase_init import init_firebase_admin
     from app.core.config import settings
+    from app.core.security import validate_settings_on_startup
+
+    validate_settings_on_startup()
     from app.core.opensearch import opensearch_client
     from app.core.opensearch_indices import initialize_indices
 
@@ -58,7 +61,12 @@ app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "https://www.astronext.ai","https://stage.astronext.ai"],
+    allow_origins=[
+        "http://localhost:3000",
+        "https://astronext.ai",
+        "https://www.astronext.ai",
+        "https://stage.astronext.ai",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

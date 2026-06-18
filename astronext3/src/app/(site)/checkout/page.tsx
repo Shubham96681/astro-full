@@ -21,6 +21,7 @@ import {
 } from '@/lib/checkout';
 import { initPayuCheckout, redirectToPayuCheckout, validateCartWithShopify } from '@/lib/payments';
 import { formatInr } from '@/lib/formatInr';
+import { restrictPhoneInput } from '@/lib/phone';
 import { ROUTES } from '@/routes/paths';
 
 export default function CheckoutPage() {
@@ -33,7 +34,7 @@ export default function CheckoutPage() {
     addressesLoading: authAddressesLoading,
     refreshAddresses,
   } = useAuth();
-  const { cartItems, subtotal, clearCart, cartHydrated } = useCart();
+  const { cartItems, subtotal, cartHydrated } = useCart();
   const { publish: publishCheckoutSticky } = useCheckoutSticky();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -373,7 +374,7 @@ export default function CheckoutPage() {
         Mobile Number
         <input
           value={phone}
-          onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+          onChange={(e) => setPhone(restrictPhoneInput(e.target.value))}
           inputMode="numeric"
           maxLength={10}
           placeholder="10-digit mobile"
@@ -503,8 +504,6 @@ export default function CheckoutPage() {
               },
               token,
             );
-
-            clearCart();
 
             redirectToPayuCheckout(result.txnid);
           } catch (err) {

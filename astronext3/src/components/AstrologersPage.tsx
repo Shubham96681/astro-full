@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { canonicalAstrologerSlug } from '@/lib/astrologerSlug';
@@ -12,7 +12,6 @@ import type { Astrologer } from '../content/astrologersData';
 import { useAstrologers } from '@/hooks/useAstrologers';
 import { fetchAstrologerByParam } from '@/lib/astrologersApi';
 import { astrologerParamMatches } from '@/lib/astrologerParamMatch';
-import { scrollToPageTopAfterNav } from '@/lib/scrollToPageTop';
 import { HeroStardust } from './HeroStardust';
 import { ASTROLOGERS_HERO_DESC, HERO_TICKER_TEXT, TESTIMONIALS } from '../content/siteCopy';
 import AstrologerBlockCard from './AstrologerBlockCard';
@@ -70,11 +69,6 @@ export default function AstrologersPage() {
 
     return () => { cancelled = true; };
   }, [astrologerIdParam, astrologers, listLoading, router]);
-
-  useLayoutEffect(() => {
-    if (!astrologerIdParam) return;
-    scrollToPageTopAfterNav();
-  }, [astrologerIdParam]);
 
   useEffect(() => {
     if (!astrologerIdParam || !selected) return;
@@ -203,10 +197,8 @@ export default function AstrologersPage() {
         <AstrologerDetail
           key={selected.id}
           astrologer={selected}
-          allAstrologers={astrologers}
           onBack={goToListing}
           onHome={() => router.push(ROUTES.home)}
-          onSelect={goToAstrologer}
           onChat={(astro) => {
             router.push(ROUTES.astrologers);
             startChat(astro);
